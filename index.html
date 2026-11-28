@@ -4,35 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Theory Website</title>
+<meta name="theme-color" content="#0c2b15">
 <meta name="description" content="Mid-market AI transformation partner. AI agents built into your ERP, CRM and warehouse. Audited in 2 hours, live in 30 days, priced on outcomes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: ink-and-paper with one cobalt accent; Digital Theory column gets a pale cobalt wash.
    Layout: sticky top bar, narrow reading column (68ch) inside a 1080px frame, comparison tables scroll sideways inside their own box. */
 :root{
   --paper:#ffffff;
-  --surface:#f6f7f1;
-  --ink:#0b0b0f;
-  --muted:#50545e;
-  --line:#e2e4da;
-  --accent:#c8f400;
-  --accent-ink:#0b0b0f;
-  --link:#3d5700;
-  --wash:#f2fbc2;
+  --surface:#f1eeea;
+  --ink:#0c2b15;
+  --muted:#5a5f5b;
+  --line:#d9d7d3;
+  --accent:#96f878;
+  --accent-ink:#0c2b15;
+  --link:#1d5f45;
+  --wash:#e4fbd9;
   --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --font-body:"Manrope","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0b0b0f;--link:#cdf51a;--wash:#242b0a;
+    --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0c2b15;--link:#cdf51a;--wash:#242b0a;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0b0b0f;--link:#cdf51a;--wash:#242b0a;
+  --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0c2b15;--link:#cdf51a;--wash:#242b0a;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -150,9 +151,9 @@ footer a{color:var(--muted)}
 /* dropdown nav */
 .has-sub{position:relative}
 .has-sub>a.parent::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
-.sub{display:none;position:absolute;top:100%;left:0;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 28px rgba(0,0,0,.14);z-index:10}
-.sub a{display:block;white-space:nowrap}
-.has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+.has-sub>.sub{display:none;position:absolute;top:100%;left:0;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 28px rgba(0,0,0,.14);z-index:10}
+.has-sub .sub a{display:block;white-space:nowrap}
+.has-sub:hover>.sub,.has-sub:focus-within>.sub{display:block}
 @media (max-width:800px){
   .has-sub{display:flex;flex-wrap:wrap;align-items:center}
   .sub{display:flex;flex-wrap:wrap;position:static;border:0;box-shadow:none;background:transparent;padding:0;min-width:0}
@@ -160,13 +161,13 @@ footer a{color:var(--muted)}
 }
 /* book the audit page */
 .bookbg{
-  --paper:#ffffff;--surface:#ffffff;--ink:#0b0b0f;--muted:#50545e;--line:#e2e4da;--link:#3d5700;--accent:#c8f400;--accent-ink:#0b0b0f;--wash:#f2fbc2;
+  --paper:#ffffff;--surface:#ffffff;--ink:#0c2b15;--muted:#5a5f5b;--line:#d9d7d3;--link:#1d5f45;--accent:#96f878;--accent-ink:#0c2b15;--wash:#e4fbd9;
   color:var(--ink);
   background-color:#ffffff;
   background-image:
-    radial-gradient(circle at 12% 8%,rgba(200,244,0,.65),transparent 38%),
-    radial-gradient(circle at 92% 30%,rgba(200,244,0,.45),transparent 40%),
-    radial-gradient(circle at 20% 95%,rgba(200,244,0,.5),transparent 42%),
+    radial-gradient(circle at 12% 8%,rgba(150,248,120,.65),transparent 38%),
+    radial-gradient(circle at 92% 30%,rgba(150,248,120,.45),transparent 40%),
+    radial-gradient(circle at 20% 95%,rgba(150,248,120,.5),transparent 42%),
     linear-gradient(rgba(11,11,15,.06) 1px,transparent 1px),
     linear-gradient(90deg,rgba(11,11,15,.06) 1px,transparent 1px);
   background-size:auto,auto,auto,44px 44px,44px 44px;
@@ -192,10 +193,10 @@ footer a{color:var(--muted)}
 /* dialog */
 .modal{position:fixed;inset:0;background:rgba(11,11,15,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal.open{display:flex}
-.modal .box{background:#fff;color:#0b0b0f;border:2px solid #0b0b0f;border-radius:16px;padding:32px;max-width:440px;width:100%;box-shadow:8px 8px 0 #c8f400}
+.modal .box{background:#fff;color:#0b0b0f;border:2px solid #0b0b0f;border-radius:16px;padding:32px;max-width:440px;width:100%;box-shadow:8px 8px 0 #96f878}
 .modal h2{font-size:1.6rem;margin-bottom:10px;color:#0b0b0f}
 .modal p{color:#50545e;margin-bottom:22px}
-.modal .btn{background:#c8f400;color:#0b0b0f;border-color:#0b0b0f;cursor:pointer;font:inherit;font-weight:700}
+.modal .btn{background:#96f878;color:#0b0b0f;border-color:#0b0b0f;cursor:pointer;font:inherit;font-weight:700}
 /* strategy and industries */
 .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .big{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
@@ -226,8 +227,8 @@ footer a{color:var(--muted)}
   nav a{display:block;padding:12px 10px;font-size:1rem}
   .has-sub{display:block}
   .has-sub>a.parent{font-weight:700}
-  .sub{display:block;position:static;border:0;box-shadow:none;background:transparent;padding:0 0 4px 14px;min-width:0}
-  .sub a{white-space:normal;font-weight:500}
+  .has-sub>.sub{display:block;position:static;border:0;box-shadow:none;background:transparent;padding:0 0 4px 14px;min-width:0}
+  .has-sub .sub a{white-space:normal;font-weight:500}
   .has-sub:hover .sub{display:block}
 }
 @media (max-width:700px){
@@ -264,7 +265,313 @@ footer a{color:var(--muted)}
   body{padding-bottom:72px}
   body.on-book{padding-bottom:0}
 }
-@media (hover:none){.has-sub:hover .sub{display:block}}
+@media (hover:none){.has-sub:hover>.sub{display:block}}
+
+/* ================= v3 enhancement layer: richer, brighter, more depth ================= */
+:root{--ink:#0c2b15;--shadow:0 14px 34px rgba(12,43,21,.10);--shadow-lg:0 24px 60px rgba(12,43,21,.16)}
+body{background:#fff}
+h1{font-weight:800;letter-spacing:-.035em;line-height:1.03}
+h2{font-weight:800;letter-spacing:-.028em}
+.sec-head h2::before{content:"";display:block;width:56px;height:8px;background:var(--accent);border-radius:99px;margin-bottom:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--wash);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700;letter-spacing:0;text-transform:none;margin-bottom:20px}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);border:1.5px solid var(--ink)}
+.sec-head .eyebrow{margin-bottom:6px;align-self:flex-start}
+
+/* header */
+.top{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--ink)}
+nav a:hover{background:var(--wash)}
+.has-sub>.sub{border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow-lg);padding:8px}
+.has-sub .sub a{border-radius:8px;padding:10px 14px}
+.btn{border-radius:12px;font-weight:800;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 var(--ink)}
+.btn:hover{filter:none;transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn.small{box-shadow:0 3px 0 var(--ink)}
+
+/* hero: glow + grid */
+.hero{position:relative;overflow:hidden;padding:84px 0 56px;background:
+  radial-gradient(900px 480px at 88% -8%,rgba(150,248,120,.55),transparent 62%),
+  radial-gradient(620px 420px at -6% 92%,rgba(150,248,120,.35),transparent 60%),
+  linear-gradient(rgba(12,43,21,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(12,43,21,.045) 1px,transparent 1px),#fff;
+  background-size:auto,auto,44px 44px,44px 44px,auto}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem);max-width:17ch}
+.hero .sub{font-size:1.2rem;color:#3d3f46;max-width:56ch}
+.hero.home .heroGrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.proof{margin-top:44px}
+.proof li{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;box-shadow:0 3px 0 var(--ink)}
+
+/* handoff panel */
+.brief{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:10px 10px 0 var(--accent),var(--shadow-lg);position:relative}
+.briefhead{display:flex;gap:12px;align-items:flex-start}
+.live{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);margin-top:7px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(150,248,120,.9)}50%{box-shadow:0 0 0 9px rgba(150,248,120,0)}}
+.brief h2{font-size:1.15rem;letter-spacing:-.01em}
+.brief h2::before{display:none}
+.brief .cap{color:var(--muted);font-size:.85rem;margin-top:2px}
+.brief ol{list-style:none;margin:20px 0 0;padding:0 0 0 24px;position:relative}
+.brief ol::before{content:"";position:absolute;left:5px;top:10px;bottom:16px;width:2px;background:var(--ink)}
+.brief li{position:relative;padding:0 0 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;opacity:0;animation:rise .5s ease forwards}
+.brief li::before{content:"";position:absolute;left:-24px;top:5px;width:12px;height:12px;background:var(--accent);border:2px solid var(--ink);border-radius:4px}
+.brief li:nth-child(1){animation-delay:.25s}.brief li:nth-child(2){animation-delay:.6s}.brief li:nth-child(3){animation-delay:.95s}.brief li:nth-child(4){animation-delay:1.3s}.brief li:nth-child(5){animation-delay:1.65s}
+.brief b{font-size:.98rem}
+.brief .t{grid-column:1;color:var(--muted);font-size:.9rem;line-height:1.4}
+.brief em{font-style:normal;font-size:.76rem;font-weight:800;background:var(--wash);border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;align-self:start;white-space:nowrap;grid-column:2;grid-row:1}
+.brief em.warn{background:#fdeeb3}
+.brief .foot{border-top:1px dashed var(--line);padding-top:12px;font-size:.85rem;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* stat strip */
+.strip{padding:0;background:var(--ink);color:#fff;border:0}
+.stripGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stripGrid div{padding:30px 26px;border-left:1px solid rgba(255,255,255,.14)}
+.stripGrid div:first-child{border-left:0;padding-left:0}
+.stripGrid b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.03em;color:var(--accent);line-height:1}
+.stripGrid span{display:block;margin-top:8px;color:#d4d8d1;font-size:.95rem;line-height:1.4}
+
+/* cards, boxes, tables */
+section.alt{background:linear-gradient(180deg,#f4f1ed,#f1eeea)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 0 rgba(12,43,21,.04);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--accent)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ink)}
+.card .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);border:2px solid var(--ink);color:var(--ink);font-size:1.15rem;margin-bottom:14px}
+.card h3{font-size:1.18rem}
+.big{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:30px;box-shadow:8px 8px 0 var(--accent);transition:transform .18s,box-shadow .18s}
+.big:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--accent)}
+.big h3{font-size:1.45rem}
+.tag{background:var(--accent);border:1.5px solid var(--ink);color:var(--ink);font-weight:800;border-radius:999px;padding:3px 14px}
+.steps li{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 0 rgba(12,43,21,.04)}
+.steps li::before{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);border:2px solid var(--ink);color:var(--ink);font-size:1.1rem;margin-bottom:12px}
+.callout{background:var(--wash);border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--accent)}
+.quote{border:0;background:var(--ink);color:#fff;border-radius:20px;padding:28px 32px;max-width:none;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;position:relative}
+.quote::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:8px;border-radius:0 8px 8px 0;background:var(--accent)}
+.ticks li::before{background:var(--accent);border:2px solid var(--ink);border-radius:5px}
+.tablewrap{border:2px solid var(--ink);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+thead th{background:#fff;border-bottom:2px solid var(--ink)}
+.cmp thead th:last-child{background:var(--accent);color:var(--ink);font-weight:800}
+.cmp td:last-child,.cmp th:last-child{background:var(--wash);border-left:3px solid var(--ink)}
+.cmp thead th:last-child,.cmp td:last-child{width:26%}
+tbody tr:hover td,tbody tr:hover th{background:#f5fbf1}
+.cmp tbody tr:hover td:last-child{background:#cdf5bd}
+.seglinks a{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--accent);transition:transform .15s,box-shadow .15s}
+.seglinks a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--accent);border-color:var(--ink)}
+details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
+details:first-of-type{border-top:1.5px solid var(--line)}
+details[open]{border-color:var(--ink);box-shadow:4px 4px 0 var(--accent)}
+summary::after{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);color:var(--ink);font-size:1.1rem;flex:none}
+
+/* closing band + footer */
+.close{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:84px 0}
+.close::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(150,248,120,.55),transparent 66%)}
+.close .frame{position:relative}
+.close h2{color:#fff;font-size:clamp(2rem,4.4vw,3.4rem);max-width:20ch}
+.close h2::before{display:none}
+.close .btn{background:var(--accent);color:var(--ink);box-shadow:0 4px 0 #fff;border-color:#fff}
+.close .btn:hover{box-shadow:0 6px 0 #fff}
+footer{background:#071a0d;color:#d4d8d1;border-top:0}
+footer a{color:#d4d8d1}
+
+/* book page polish */
+.formcard{border-radius:22px;box-shadow:10px 10px 0 var(--accent),var(--shadow-lg)}
+.field input,.field select{border-radius:10px}
+.field input:focus,.field select:focus{background:var(--wash)}
+.nextsteps li{border-radius:14px;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--accent)}
+.modal .box{border-radius:22px}
+
+@media (max-width:1000px){.hero.home .heroGrid{grid-template-columns:1fr}.stripGrid{grid-template-columns:repeat(2,1fr)}.stripGrid div:nth-child(3){border-left:0;padding-left:0}.stripGrid div{border-top:1px solid rgba(255,255,255,.14)}.stripGrid div:nth-child(-n+2){border-top:0}}
+@media (max-width:700px){.hero{padding:44px 0 36px}.brief{box-shadow:6px 6px 0 var(--accent),var(--shadow)}.stripGrid div{padding:20px 14px}.quote{padding:22px}.close{padding:56px 0}.tablewrap{border:0;box-shadow:none;background:transparent}tbody tr{border:2px solid var(--ink)!important;border-radius:14px}.cmp td:last-child,.cmp th:last-child{border-left:0}.cmp thead th:last-child,.cmp td:last-child{width:100%}}
+@media (min-width:900px){#d2c-agents .grid,#b2c-agents .grid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.brief li{animation:none;opacity:1}.live{animation:none}.card,.big,.btn,.seglinks a{transition:none}}
+
+/* ===== BCG-inspired colour coding =====
+   Ivory #f1eeea (surfaces) · Midnight Green #0c2b15 (ink, bands) · Pulse Green #21bf61 (secondary accent) · Fresh Green #96f878 (fills, actions)
+   Supporting: Dark green #1d5f45 (links), Saffron #e8ab00 (caution). */
+:root{--pulse:#21bf61;--saffron:#e8ab00;--ivory:#f1eeea;--midnight:#0c2b15;--fresh:#96f878}
+body{color:#212427}
+h1,h2,h3,.brand,summary{color:var(--midnight)}
+.card::after{background:var(--pulse)}
+.live{background:var(--pulse)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(33,191,97,.7)}50%{box-shadow:0 0 0 9px rgba(33,191,97,0)}}
+.brief li::before{background:var(--pulse)}
+.brief ol::before{background:var(--midnight)}
+.ticks li::before{background:var(--pulse)}
+.brief em.warn{background:#fdeeb3;border-color:var(--saffron)}
+.hero{background:
+  radial-gradient(900px 480px at 88% -8%,rgba(150,248,120,.55),transparent 62%),
+  radial-gradient(620px 420px at -6% 92%,rgba(33,191,97,.20),transparent 60%),
+  linear-gradient(rgba(12,43,21,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(12,43,21,.04) 1px,transparent 1px),#fff;
+  background-size:auto,auto,44px 44px,44px 44px,auto}
+.close::before{background:radial-gradient(circle,rgba(33,191,97,.55),transparent 66%)}
+.strip{background:var(--midnight)}
+.stripGrid b{color:var(--fresh)}
+.btn{box-shadow:0 4px 0 var(--midnight)}
+.close .btn{background:var(--fresh);color:var(--midnight);box-shadow:0 4px 0 #fff}
+.quote{background:var(--midnight)}
+.quote::before{background:var(--fresh)}
+footer{background:#071a0d}
+.bookbg{background-image:radial-gradient(circle at 8% 6%,rgba(150,248,120,.7),transparent 40%),radial-gradient(circle at 96% 38%,rgba(33,191,97,.25),transparent 42%),radial-gradient(circle at 14% 98%,rgba(150,248,120,.5),transparent 44%),linear-gradient(rgba(12,43,21,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(12,43,21,.06) 1px,transparent 1px)}
+.steps li::before,.card .num{background:var(--fresh)}
+
+/* ================= v5: Pulse Green + white, editorial (BCG-style) =================
+   White canvas, hairline rules, light serif headlines, Pulse Green as the single action colour. */
+:root{--pulse:#21bf61;--pulse-dark:#1aa855;--pulse-text:#13803f;--pulse-tint:#e8f8ee;--rule:#dcdad6;--text:#212427;--midnight:#0c2b15;
+  --font-serif:"Newsreader","Georgia","Times New Roman",serif;
+  --accent:#21bf61;--link:#13803f;--wash:#e8f8ee;--surface:#ffffff;--line:#dcdad6}
+body{background:#fff;color:var(--text)}
+a{color:var(--pulse-text)}
+h1,h2,h3{font-family:var(--font-serif);color:var(--midnight);font-weight:300;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:1.02;font-weight:300}
+h2{font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.1;font-weight:300}
+h3{font-size:1.35rem;font-weight:400;line-height:1.2}
+.sec-head h2::before{display:none}
+.eyebrow{background:none;border:0;border-radius:0;padding:0;font-size:.82rem;font-weight:700;color:var(--pulse-text);letter-spacing:.02em;margin-bottom:18px}
+.eyebrow::before{width:8px;height:8px;border:0;background:var(--pulse);border-radius:50%}
+.sec-head .eyebrow{margin-bottom:4px}
+
+/* header */
+.top{background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--font-display);font-weight:800;color:var(--midnight);letter-spacing:-.03em}
+.brand span{background:none;color:var(--pulse);padding:0;margin-left:5px}
+nav a{color:var(--text);border-radius:0}
+nav a:hover{background:none;color:var(--pulse-text)}
+nav a[aria-current="page"]{background:none;color:var(--midnight);box-shadow:inset 0 -3px 0 var(--pulse)}
+.has-sub>.sub{border:1px solid var(--rule);border-radius:12px;box-shadow:0 18px 40px rgba(12,43,21,.12)}
+.has-sub .sub a:hover{background:var(--pulse-tint)}
+
+/* buttons */
+.btn{background:var(--pulse);color:var(--midnight);border:0;border-radius:15px;padding:14px 26px;font-weight:700;box-shadow:none;transition:background .15s,transform .15s}
+.btn:hover{background:var(--pulse-dark);transform:none;box-shadow:none;filter:none}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--midnight);border:1.5px solid var(--midnight)}
+.btn.ghost:hover{background:var(--pulse-tint)}
+.btn.small{padding:10px 18px;box-shadow:none}
+
+/* hero */
+.hero{background:#fff;padding:96px 0 72px;border-bottom:1px solid var(--rule)}
+.hero h1{max-width:16ch;font-size:clamp(2.6rem,5.4vw,4.7rem)}
+.hero .sub{color:#4a4f4c;font-size:1.2rem}
+.proof li{background:#fff;border:1px solid var(--rule);box-shadow:none;border-radius:999px;font-weight:600;color:var(--text)}
+.brief{border:1px solid var(--rule);border-radius:20px;box-shadow:0 24px 60px rgba(12,43,21,.10);background:#fff}
+.brief h2{font-family:var(--font-display);font-weight:700;font-size:1.12rem}
+.brief ol::before{background:var(--rule);width:2px}
+.brief li::before{background:var(--pulse);border:0;border-radius:50%;width:12px;height:12px;left:-24px}
+.brief em{background:var(--pulse-tint);border:0;color:var(--pulse-text);font-weight:700}
+.brief em.warn{background:#fdf0c8;color:#7a5a00;border:0}
+.brief .foot{border-top:1px solid var(--rule)}
+.live{background:var(--pulse);border:0}
+
+/* strip */
+.strip{background:#fff;color:var(--text);border-bottom:1px solid var(--rule)}
+.stripGrid div{border-left:1px solid var(--rule)}
+.stripGrid b{font-family:var(--font-serif);font-weight:300;color:var(--pulse-text);font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:-.02em}
+.stripGrid span{color:#4a4f4c}
+@media (max-width:1000px){.stripGrid div{border-top:1px solid var(--rule)}.stripGrid div:nth-child(-n+2){border-top:0}}
+
+/* sections */
+section.alt{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.card{background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:none;padding:26px}
+.card::after{display:none}
+.card:hover{transform:none;border-color:var(--pulse);box-shadow:0 14px 34px rgba(12,43,21,.08)}
+.card .num{width:38px;height:38px;border-radius:50%;background:var(--pulse-tint);border:0;color:var(--pulse-text);font-family:var(--font-display);font-weight:800}
+.steps li{background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:none}
+.steps li::before{border-radius:50%;background:var(--pulse-tint);border:0;color:var(--pulse-text);width:38px;height:38px}
+.big{border:1px solid var(--rule);border-radius:20px;box-shadow:none;padding:32px}
+.big:hover{transform:none;border-color:var(--pulse);box-shadow:0 18px 44px rgba(12,43,21,.10)}
+.big h3{font-size:1.7rem;font-weight:300}
+.tag{background:var(--pulse-tint);border:0;color:var(--pulse-text)}
+.callout{background:var(--pulse-tint);border:0;border-left:4px solid var(--pulse);border-radius:0 14px 14px 0;box-shadow:none;font-weight:600}
+.quote{background:none;color:var(--midnight);border:0;border-left:4px solid var(--pulse);border-radius:0;padding:4px 0 4px 26px;font-family:var(--font-serif);font-weight:300;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.01em;max-width:30ch}
+.quote::before{display:none}
+.ticks li::before{background:var(--pulse);border:0;border-radius:50%;width:10px;height:10px;top:.6em}
+.seglinks a{border:1px solid var(--rule);border-radius:14px;box-shadow:none;background:#fff}
+.seglinks a:hover{transform:none;border-color:var(--pulse);box-shadow:0 14px 34px rgba(12,43,21,.08)}
+.tablewrap{border:1px solid var(--rule);border-radius:16px;box-shadow:none;background:#fff}
+thead th{border-bottom:1px solid var(--midnight);font-family:var(--font-display)}
+th,td{border-bottom:1px solid var(--rule)}
+.cmp thead th:last-child{background:var(--pulse);color:var(--midnight)}
+.cmp td:last-child,.cmp th:last-child{background:var(--pulse-tint);border-left:3px solid var(--pulse)}
+tbody tr:hover td,tbody tr:hover th{background:#f7fbf8}
+.cmp tbody tr:hover td:last-child{background:#d9f3e3}
+details{border:1px solid var(--rule);border-radius:14px;background:#fff}
+details[open]{border-color:var(--pulse);box-shadow:none}
+summary{font-family:var(--font-display)}
+summary::after{background:var(--pulse-tint);border:0;color:var(--pulse-text)}
+
+/* closing band and footer */
+.close{background:var(--pulse);color:var(--midnight)}
+.close::before{background:radial-gradient(circle,rgba(255,255,255,.35),transparent 66%)}
+.close h2{color:var(--midnight);font-weight:300;font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.close p{color:var(--midnight);opacity:.9}
+.close .btn{background:var(--midnight);color:#fff;box-shadow:none;border:0}
+.close .btn:hover{background:#000}
+footer{background:#fff;color:#4a4f4c;border-top:1px solid var(--rule)}
+footer a{color:#4a4f4c}
+
+/* book page */
+.bookbg{background-color:#fff;background-image:radial-gradient(circle at 6% 4%,rgba(33,191,97,.22),transparent 42%),radial-gradient(circle at 98% 40%,rgba(33,191,97,.14),transparent 44%)}
+.bookbg h1{font-size:clamp(2.3rem,4.6vw,3.9rem)}
+.formcard{border:1px solid var(--rule);border-radius:20px;box-shadow:0 24px 60px rgba(12,43,21,.12)}
+.formcard h2{font-family:var(--font-display);font-weight:700}
+.field input,.field select{border:1.5px solid var(--rule);border-radius:10px}
+.field input:focus,.field select:focus{border-color:var(--pulse);background:#fff;outline:2px solid var(--pulse);outline-offset:0}
+.nextsteps li{border:1px solid var(--rule);box-shadow:none;border-radius:14px}
+.nextsteps b.n{background:var(--pulse-tint);border:0;color:var(--pulse-text);border-radius:50%}
+.modal .box{border:1px solid var(--rule);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.modal .btn{background:var(--pulse);color:var(--midnight)}
+.burger{border:1.5px solid var(--midnight);border-radius:10px}
+.stickycta{border-top:1px solid var(--rule)}
+@media (max-width:700px){tbody tr{border:1px solid var(--rule)!important;border-radius:14px}tbody th{background:var(--pulse-tint)}.tablewrap{border:0}}
+
+/* blog */
+a.card.postcard{display:block;text-decoration:none;color:inherit}
+.postcard .kind{display:inline-block;font-size:.8rem;font-weight:700;color:var(--link);margin-bottom:10px}
+.postcard h3{margin-bottom:10px}
+.postcard .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--link)}
+.postcard:hover .more{text-decoration:underline}
+.post{max-width:720px}
+.post h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:44px 0 14px}
+.post h2:first-child{margin-top:0}
+.post p{margin:0 0 18px;font-size:1.08rem;line-height:1.7}
+.post .ticks,.post .steps{margin:0 0 18px}
+.post .callout{margin-top:32px}
+
+/* ===== v7: pure white canvas; variety through panels, rules and one green band — no grey tints ===== */
+html,body,.hero,.strip,section,section.alt,footer,.top,.bookbg,.tablewrap,.brief,.card,.big,.steps li,.seglinks a,details,.formcard,.nextsteps li,thead th,.stickycta{background-color:#fff}
+.hero{background-image:none}
+.bookbg{background-image:none;border-bottom:1px solid var(--rule)}
+section.alt{background:#fff;border:0}
+section{padding:80px 0}
+/* alternating sections become a raised white panel on the white page */
+section.alt>.frame{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--pulse);border-radius:28px;padding:56px;box-shadow:0 30px 80px rgba(12,43,21,.07)}
+.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.card,.big,.seglinks a,details,.steps li{background:#fff}
+section.alt .card,section.alt .steps li,section.alt details,section.alt .seglinks a{border-color:#cfd3cf}
+tbody tr:hover td,tbody tr:hover th{background:#fff}
+.cmp tbody tr:hover td:last-child{background:var(--pulse-tint)}
+@media (max-width:1000px){section.alt>.frame{padding:36px 28px}}
+@media (max-width:700px){section{padding:44px 0}section.alt>.frame{padding:26px 18px;border-radius:20px;width:calc(100% - 32px)}tbody th{background:var(--pulse-tint)}}
+
+/* ===== mobile comparison: swipeable cards ===== */
+.mwrap{display:none}
+@media (max-width:700px){
+  .tablewrap{display:none!important}
+  .mwrap{display:block;margin:0 -20px}
+  section.alt .mwrap{margin:0 -18px}
+  .mcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mcar::-webkit-scrollbar{display:none}
+  .mcard{flex:0 0 84%;scroll-snap-align:center;background:var(--panel,#fff);border:1px solid var(--rule);border-radius:18px;padding:14px 16px}
+  .mcard.ours{background:var(--pulse-tint);border:2px solid var(--pulse)}
+  .mcard h4{font-family:var(--font-display);font-size:1.05rem;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--rule);color:var(--ink)}
+  .mcard.ours h4::after{content:"Our approach";display:inline-block;margin-left:10px;font-size:.72rem;font-weight:800;background:var(--pulse);color:#04130a;border-radius:999px;padding:2px 10px;vertical-align:middle}
+  .mrow{padding:6px 0;border-bottom:1px solid var(--rule)}
+  .mrow:last-child{border-bottom:0}
+  .mrow .k{display:block;font-size:.74rem;font-weight:800;color:var(--pulse-text);margin-bottom:1px}
+  .mrow .v{display:block;font-size:.88rem;line-height:1.38}
+  .mdots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+  .mdots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+  .mdots i.on{background:var(--pulse);width:20px;border-radius:99px}
+  .mhint{text-align:center;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+}
 </style>
 </head>
 <body>
@@ -280,7 +587,6 @@ footer a{color:var(--muted)}
         <div class="sub">
           <a href="#revenue-services" data-nav="revenue-services">AI Transformation</a>
           <a href="#growth-marketing" data-nav="growth-marketing">Growth Marketing</a>
-          <a href="#seo" data-nav="seo">SEO, AEO and GEO</a>
         </div>
       </div>
       <div class="has-sub" data-group="ind">
@@ -292,6 +598,7 @@ footer a{color:var(--muted)}
         </div>
       </div>
       <a href="#strategy" data-nav="strategy">Strategy &amp; Intelligence</a>
+      <a href="#blog" data-nav="blog">Blog</a>
     </nav>
     <a class="btn small" href="#book-audit">Book the Audit</a>
   </div>
@@ -301,20 +608,44 @@ footer a{color:var(--muted)}
 
 <!-- ============ HOME ============ -->
 <div class="page" id="p-home">
-  <section class="hero">
-    <div class="frame">
-      <p class="eyebrow">AI transformation partner for mid-market companies</p>
-      <h1>AI that runs inside your business, not next to it.</h1>
-      <p class="sub">Digital Theory builds AI agents into your ERP, CRM and data warehouse, on a context graph we have already built. We audit in 2 hours, blueprint in 5 days, deploy in 30, and price on the growth we create.</p>
-      <div class="cta-row">
-        <a class="btn" href="#book-audit">Book the Audit</a>
-        <a class="btn ghost" href="#home-pricing">See how we charge</a>
+  <section class="hero home">
+    <div class="frame heroGrid">
+      <div class="heroText">
+        <p class="eyebrow">AI transformation partner for mid-market companies</p>
+        <h1>AI that runs inside your business, not next to it.</h1>
+        <p class="sub">Digital Theory builds AI agents into your ERP, CRM and data warehouse, on a context graph we have already built. We audit in 2 hours, blueprint in 5 days, deploy in 30, and price on the growth we create.</p>
+        <div class="cta-row">
+          <a class="btn" href="#book-audit">Book the Audit</a>
+          <a class="btn ghost" href="#home-pricing">See how we charge</a>
+        </div>
       </div>
+      <aside class="brief" aria-label="Example of agents handing work to each other">
+        <div class="briefhead"><span class="live"></span><div><h2>One team of agents, one shared context</h2><p class="cap">An example morning. Numbers are illustrative.</p></div></div>
+        <ol>
+          <li><b>Pricing agent</b><em class="warn">Needs approval</em><span class="t">Found 14 listings below your minimum price. Fix drafted.</span></li>
+          <li><b>Listing agent</b><em>Done</em><span class="t">Updated 9 titles using the corrected prices.</span></li>
+          <li><b>Ad agent</b><em>Done</em><span class="t">Paused spend on 3 products that went out of stock.</span></li>
+          <li><b>Finance agent</b><em>Sent</em><span class="t">Margin on one channel fell 2.1 points. Brief sent to you.</span></li>
+          <li><b>Support agent</b><em>4 escalated</em><span class="t">Answered 62 order-status chats from your policies.</span></li>
+        </ol>
+        <p class="foot">Each agent reads what the one before it changed.</p>
+      </aside>
+    </div>
+    <div class="frame">
       <ul class="proof">
         <li>Works with SAP Business One, Odoo, Salesforce and Salesforce Marketing Cloud</li>
         <li>Priced on outcomes, with a floor, a cap and a clawback</li>
         <li>Powered by Meerkats AI, so there is no build-from-scratch month</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="frame stripGrid">
+      <div><b>2 hours</b><span>to audit your funnel, systems and data</span></div>
+      <div><b>5 days</b><span>to a Blueprint you can approve</span></div>
+      <div><b>30 days</b><span>to your first agents running live</span></div>
+      <div><b>80+</b><span>D2C agents already built, working as one team</span></div>
     </div>
   </section>
 
@@ -407,33 +738,7 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
-  <section class="alt">
-    <div class="frame">
-      <div class="sec-head">
-        <p class="eyebrow">What we transform</p>
-        <h2>Four services, one operating model.</h2>
-        <p>Start where the money is. Add the rest when it pays.</p>
-      </div>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>Service</th><th>What a mid-market buyer gets</th><th>First agent we usually deploy</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="#revenue-services">Revenue Services</a></th><td>More pipeline and repeat revenue from the same spend</td><td>Lead scoring and follow-up; SEO and GEO; retention nudges</td></tr>
-            <tr><th scope="row"><a href="#strategy">Strategy &amp; Intelligence</a></th><td>A clear read on market, margin and where to invest</td><td>Market and competitor monitor tied to your sales data</td></tr>
-            <tr><th scope="row">Implementation &amp; Systems</th><td>Your ERP and CRM set up so agents can use them</td><td>SAP Business One, Odoo, Salesforce or Salesforce Marketing Cloud clean-up and integration</td></tr>
-            <tr><th scope="row">Product &amp; Platform Engineering</th><td>Custom apps and platforms when off-the-shelf will not do</td><td>Internal tool or customer app built on your data</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Start with one row. Add another when the first has paid for itself. Every row follows the same Audit, Blueprint, Deploy, Compound cycle and the same outcome pricing.</p>
-      <div class="seglinks">
-        <a href="#growth-marketing"><b>Growth Marketing</b><span>Paid, marketplace, quick-commerce and lifecycle growth, run by our team.</span></a>
-        <a href="#seo"><b>SEO, AEO and GEO</b><span>Be found on Google and quoted in answers.</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="home-build">
+    <section id="home-build">
     <div class="frame">
       <div class="sec-head">
         <p class="eyebrow">Build it yourself or start with us</p>
@@ -494,6 +799,22 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
+  <section class="alt" id="home-blog">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">From the blog</p>
+        <h2>Read how we think about AI in your business.</h2>
+        <p>Three short reads on the context layer, growth marketing and the AI CRM.</p>
+      </div>
+      <div class="grid postgrid">
+        <a class="card postcard" href="#blog-ai-context-layer"><span class="kind">Explainer</span><h3>What is an AI context layer, and why agents fail without one</h3><p>Why an agent that cannot see your customers, products and rules gives confident wrong answers, and what a shared context layer fixes.</p><span class="more">Read the post</span></a>
+        <a class="card postcard" href="#blog-ai-growth-marketing"><span class="kind">Industry report</span><h3>Industry report: how AI is changing growth marketing</h3><p>Where AI is already useful in growth marketing, where it still needs a person, and what to do in the next 90 days.</p><span class="more">Read the report</span></a>
+        <a class="card postcard" href="#blog-ai-crm"><span class="kind">Guide</span><h3>AI CRM: what it is and what it should do for your team</h3><p>An AI CRM is more than a chatbot on top of your pipeline. Here is what to expect, what to ask a vendor, and how to start.</p><span class="more">Read the guide</span></a>
+      </div>
+      <p class="note"><a href="#blog">See all posts</a></p>
+    </div>
+  </section>
+
   <section class="close">
     <div class="frame">
       <h2>Two hours will tell you more than a quarter of pilots.</h2>
@@ -527,7 +848,7 @@ footer a{color:var(--muted)}
           <thead><tr><th>Segment</th><th>Who it is for</th><th>What we build first</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="#d2c">D2C</a></th><td>Brands that sell direct to consumers on their own store, marketplaces and quick commerce</td><td>A 10-channel dashboard with operations, delivery and finance data, and 80+ agents that work together as one team. No CRM needed</td></tr>
-            <tr><th scope="row"><a href="#b2b">B2B</a></th><td>Companies with a sales team and a longer buying cycle: SaaS, services, manufacturing, distribution</td><td>AI CRM with pipeline context, lead research and scoring, outreach drafting, and AI search (GEO) agents</td></tr>
+            <tr><th scope="row"><a href="#b2b">B2B</a></th><td>Companies with a sales team and a longer buying cycle: SaaS, services, manufacturing, distribution</td><td>AI CRM with pipeline context, lead research and scoring, outreach drafting, customer support and finance agents</td></tr>
             <tr><th scope="row"><a href="#b2c">B2C</a></th><td>Consumer businesses that sell services or subscriptions, or run many branches: apps, edtech, clinics, retail chains</td><td>AI CRM, lifecycle and win-back journeys, channel and creative scoring, and support agents</td></tr>
           </tbody>
         </table>
@@ -548,7 +869,6 @@ footer a{color:var(--muted)}
       <h3 style="margin-top:40px">Services that run across all three</h3>
       <div class="seglinks">
         <a href="#growth-marketing"><b>Growth Marketing</b><span>Performance, marketplace, lifecycle and creative, run by our team.</span></a>
-        <a href="#seo"><b>SEO, AEO and GEO</b><span>Be found on Google and quoted by AI tools.</span></a>
       </div>
     </div>
   </section>
@@ -668,7 +988,7 @@ footer a{color:var(--muted)}
         <p>Some brands want the system and run it themselves. Others want a partner who runs growth on it. Because the system already knows your business, new automations are quick to add: tell us the workflow and we build it on the same context.</p>
       </div>
       <ul class="ticks">
-        <li><strong>D2C growth services.</strong> Marketplace and quick-commerce growth, run by our team on your dashboard and agents. See <a href="#growth-marketing">Growth Marketing</a> and <a href="#seo">SEO, AEO and GEO</a>.</li>
+        <li><strong>D2C growth services.</strong> Marketplace and quick-commerce growth, run by our team on your dashboard and agents. See <a href="#growth-marketing">Growth Marketing</a>.</li>
         <li><strong>AI transformation for D2C.</strong> We audit where your team's time and spend go, then build the agents and automations that take that work off them.</li>
         <li><strong>Custom automation builds.</strong> Daily reports, alerts, approvals, catalogue updates, WhatsApp and email journeys, or a new agent for something not listed above.</li>
       </ul>
@@ -753,7 +1073,7 @@ footer a{color:var(--muted)}
       <p class="crumbs"><a href="#home">Home</a> / <a href="#revenue-services">Revenue Services</a> / B2B</p>
       <p class="eyebrow">Revenue Services for B2B</p>
       <h1>AI CRM and AI agents for B2B revenue teams, built on your own context layer</h1>
-      <p class="sub">Digital Theory is the AI transformation partner for B2B revenue teams. We build your in-house AI CRM on a context layer that joins your CRM, marketing and finance data. Then we run AI agents on top of it: account research, lead scoring, outreach drafting, pipeline clean-up and AI search. Your reps spend their time on buyers, not on tabs and data entry. If you already run AI on your data, we can cut your token costs by up to 40%.</p>
+      <p class="sub">Digital Theory is the AI transformation partner for B2B revenue teams. We build your in-house AI CRM on a context layer that joins your CRM, marketing and finance data. Then we run AI agents on top of it: account research, lead scoring, outreach drafting, pipeline clean-up, customer support and finance. Your reps spend their time on buyers, not on tabs and data entry. If you already run AI on your data, we can cut your token costs by up to 40%.</p>
       <div class="cta-row">
         <a class="btn" href="#book-audit">Book the Audit</a>
         <a class="btn ghost" href="#b2b-agents">See the agents</a>
@@ -798,12 +1118,11 @@ footer a{color:var(--muted)}
             <tr><th scope="row">Pipeline hygiene agent</th><td>Flags stale deals, missing fields and stage mismatches</td><td>CRM, ERP</td><td>Proposes the updates for approval</td></tr>
             <tr><th scope="row">Customer support agent</th><td>Answers customer and partner questions from your contracts, product docs and past tickets, and routes the rest to the right person</td><td>Help desk, email, WhatsApp, CRM</td><td>Replies within rules you set; escalates the rest</td></tr>
             <tr><th scope="row">Finance agent</th><td>Matches invoices to orders, chases overdue payments, and flags margin and billing mismatches by account</td><td>ERP, accounting, CRM</td><td>Drafts reminders and entries for approval</td></tr>
-            <tr><th scope="row">AI search (GEO) agent</th><td>Tracks how your company appears in AI answers and finds the content gaps</td><td>Your site and content</td><td>Drafts content for your review</td></tr>
           </tbody>
         </table>
       </div>
       <h3 style="margin-top:40px">Growth services for B2B</h3>
-      <p class="lead read">When you want hands as well as systems, our team runs demand generation, account-based marketing, content and AI search on your agents and dashboard. If you can describe a workflow, we can build it as a custom automation.</p>
+      <p class="lead read">When you want hands as well as systems, our team runs demand generation, account-based marketing and content on your agents and dashboard. If you can describe a workflow, we can build it as a custom automation.</p>
     </div>
   </section>
 
@@ -843,7 +1162,6 @@ footer a{color:var(--muted)}
       <details open><summary>Do we have to replace Salesforce or our current CRM?</summary><p>No. We can build the AI layer on top of your CRM, or build you a new in-house AI CRM if you want to move. We decide that in the Blueprint.</p></details>
       <details><summary>Will the agents send emails to our prospects on their own?</summary><p>No. Outreach is drafted for your reps and goes out only when a person approves it.</p></details>
       <details><summary>How is a context layer different from a CRM?</summary><p>A CRM stores records. A context layer joins your CRM, marketing, finance and ERP data and keeps one agreed meaning for each term, so every agent works from the same facts.</p></details>
-      <details><summary>What is AI search (GEO) and why does it matter for B2B?</summary><p>Buyers now ask AI tools to shortlist vendors. GEO is the work of making your company clear, accurate and quotable in those answers.</p></details>
       <details><summary>How much does it cost?</summary><p>The audit is the entry point, and later fees are tied to a locked baseline with a floor, a cap and a clawback.</p></details>
     </div>
   </section>
@@ -998,7 +1316,6 @@ footer a{color:var(--muted)}
         </table>
       </div>
       <p class="note">On platforms with no way to make changes through an API, such as quick-commerce ad consoles, our team makes the change in the console for you.</p>
-      <p class="note"><strong>Looking for search?</strong> SEO, AEO and GEO are a separate service: see <a href="#seo">SEO, AEO and GEO</a>.</p>
     </div>
   </section>
 
@@ -1052,92 +1369,6 @@ footer a{color:var(--muted)}
   </section>
 </div>
 
-<!-- ============ SEO / AEO / GEO ============ -->
-<div class="page" id="p-seo" hidden>
-  <section class="hero">
-    <div class="frame">
-      <p class="crumbs"><a href="#home">Home</a> / Services / SEO, AEO and GEO</p>
-      <p class="eyebrow">SEO, AEO and GEO</p>
-      <h1>SEO, AEO and GEO services: be found on Google and quoted in answers</h1>
-      <p class="sub">Your buyers search on Google, and they also ask ChatGPT, Gemini and Perplexity. Digital Theory covers both. We run SEO so you rank, AEO so you own the direct answer, and GEO so you are named and cited when a buyer asks for a recommendation. Our team builds on your real product facts, claims and customer proof, so every page is accurate, consistent and worth quoting.</p>
-      <div class="cta-row">
-        <a class="btn" href="#book-audit">Book the Audit</a>
-        <a class="btn ghost" href="#seo-how">See how it works</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="frame">
-      <div class="sec-head"><h2>Three jobs, one plan</h2></div>
-      <div class="tablewrap">
-        <table class="cmp wide">
-          <thead><tr><th></th><th>SEO</th><th>AEO</th><th>GEO</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Full name</th><td>Search engine optimisation</td><td>Answer engine optimisation</td><td>Generative engine optimisation</td></tr>
-            <tr><th scope="row">Where you show up</th><td>Google and Bing results</td><td>Featured snippets, People Also Ask, answer boxes, voice answers</td><td>Answers from ChatGPT, Gemini, Perplexity and Claude</td></tr>
-            <tr><th scope="row">The goal</th><td>Rank for the terms buyers search</td><td>Be the short, direct answer</td><td>Be named and cited as the recommendation</td></tr>
-            <tr><th scope="row">What we do</th><td>Technical fixes, content clusters, on-page work, links</td><td>Question-led pages, clear answers, FAQ and schema markup</td><td>Clear facts about your brand, quotable sources, mentions on trusted sites, tracking of the answers</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="seo-how">
-    <div class="frame">
-      <div class="sec-head"><h2>Fix the foundation, answer the question, earn the mention.</h2></div>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th>Workstream</th><th>What we do</th><th>What you get</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Technical SEO</th><td>Crawl, speed, indexing, internal links, and a sitemap with real update dates</td><td>A fix list, and the fixes shipped</td></tr>
-            <tr><th scope="row">Content clusters</th><td>A keyword and question map tied to your offers</td><td>Pages and briefs, in your voice</td></tr>
-            <tr><th scope="row">On-page and schema</th><td>Titles, headings, alt text, and Service, FAQ and Organization schema</td><td>Updated pages</td></tr>
-            <tr><th scope="row">AEO answers</th><td>Question-led sections with a short, direct answer first</td><td>FAQ and answer blocks</td></tr>
-            <tr><th scope="row">GEO and brand facts</th><td>Clear, consistent facts about you on your site and trusted sources, and pages worth quoting</td><td>A brand-facts checklist and a mentions plan</td></tr>
-            <tr><th scope="row">Answer tracking</th><td>A fixed set of buyer questions checked each month across ChatGPT, Gemini and Perplexity</td><td>A monthly report: are you named, and cited</td></tr>
-            <tr><th scope="row">Marketplace SEO (D2C)</th><td>Search-optimised titles, bullets and content for Amazon and Flipkart listings</td><td>Listing updates for your approval</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3 style="margin-top:36px">By segment</h3>
-      <ul class="ticks" style="margin-top:14px">
-        <li><strong>D2C:</strong> category content, and marketplace SEO on your listings.</li>
-        <li><strong>B2B:</strong> GEO for vendor shortlists, comparison pages and proof pages that answer engines can quote.</li>
-        <li><strong>B2C:</strong> question content for apps and services, and branch pages for multi-location businesses.</li>
-      </ul>
-      <p class="callout">How we measure: rankings, snippets owned, answer citation share and qualified traffic, tracked against a baseline we lock in the audit.</p>
-      <h3 style="margin-top:36px">How it runs</h3>
-      <ol class="steps" style="margin-top:14px">
-        <li><b>Audit (2 hours)</b><span>Including a check of how ChatGPT, Gemini and Perplexity describe you today.</span></li>
-        <li><b>Plan (5 days)</b><span>The keyword and question map, the fix list and the content plan.</span></li>
-        <li><b>Launch (30 days)</b><span>Technical fixes, schema and the first pages go live.</span></li>
-        <li><b>Improve (ongoing)</b><span>New content, tracking and refreshes on a monthly cycle.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="frame">
-      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>SEO, AEO and GEO questions.</h2></div>
-      <details open><summary>What is the difference between SEO, AEO and GEO?</summary><p>SEO gets you ranked in search results. AEO gets you the short, direct answer on the results page. GEO gets you named and cited when someone asks ChatGPT, Gemini or Perplexity for a recommendation.</p></details>
-      <details><summary>Can you guarantee we will appear in ChatGPT answers?</summary><p>No one can. These tools choose their own sources. We improve your odds by making your facts clear and consistent, publishing pages worth quoting, earning mentions on trusted sites, and tracking the answers every month.</p></details>
-      <details><summary>How long does it take?</summary><p>Technical fixes and schema show up in weeks. Ranking and citation gains build over months. We agree milestones in the plan.</p></details>
-      <details><summary>Do you do SEO for Amazon and Flipkart listings?</summary><p>Yes. For D2C brands, marketplace SEO is part of the work, and you approve every change.</p></details>
-      <details><summary>Who writes the content?</summary><p>Our writers, from interviews with your team and your own product facts. You review every page before it goes live.</p></details>
-    </div>
-  </section>
-
-  <section class="close">
-    <div class="frame">
-      <h2>Be the answer, on Google and in ChatGPT.</h2>
-      <a class="btn" href="#book-audit">Book the Audit</a>
-    </div>
-  </section>
-</div>
-
-
 <!-- ============ INDUSTRIES ============ -->
 <div class="page" id="p-industries" hidden>
   <section class="hero">
@@ -1155,7 +1386,7 @@ footer a{color:var(--muted)}
     <div class="frame">
       <div class="two">
         <div class="big"><span class="tag">D2C</span><h3>Brands that sell direct</h3><p>Your own store, marketplaces and quick commerce. A 10-channel dashboard with operations, delivery and finance data, and 80+ agents that work together as one team. No CRM needed.</p><a class="btn" href="#d2c">See D2C</a></div>
-        <div class="big"><span class="tag">B2B</span><h3>Companies with a sales team</h3><p>SaaS, services, manufacturing and distribution. An AI CRM with pipeline context, lead research and scoring, outreach drafting, and AI search (GEO) agents.</p><a class="btn" href="#b2b">See B2B</a></div>
+        <div class="big"><span class="tag">B2B</span><h3>Companies with a sales team</h3><p>SaaS, services, manufacturing and distribution. An AI CRM with pipeline context, lead research and scoring, outreach drafting, customer support and finance agents.</p><a class="btn" href="#b2b">See B2B</a></div>
         <div class="big"><span class="tag">B2C</span><h3>Consumer apps, services and branches</h3><p>Apps, edtech, clinics and retail chains. An AI CRM, lifecycle and win-back journeys, channel and creative scoring, and support agents.</p><a class="btn" href="#b2c">See B2C</a></div>
       </div>
       <p class="note"><strong>Not sure which fits?</strong> If you sell a product brand direct, start with D2C. If a salesperson closes the deal, start with B2B. If customers sign up or subscribe themselves, start with B2C.</p>
@@ -1288,6 +1519,157 @@ footer a{color:var(--muted)}
   </section>
 </div>
 
+
+<!-- ============ BLOG ============ -->
+<div class="page" id="p-blog" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / Blog</p>
+      <p class="eyebrow">Blog</p>
+      <h1>Notes on putting AI to work in mid-market companies</h1>
+      <p class="sub">Plain explanations from the team that builds the agents: the context layer underneath them, what is changing in growth marketing, and what a good AI CRM does.</p>
+    </div>
+  </section>
+  <section>
+    <div class="frame">
+      <div class="grid postgrid">
+        <a class="card postcard" href="#blog-ai-context-layer"><span class="kind">Explainer</span><h3>What is an AI context layer, and why agents fail without one</h3><p>Why an agent that cannot see your customers, products and rules gives confident wrong answers, and what a shared context layer fixes.</p><span class="more">Read the post</span></a>
+        <a class="card postcard" href="#blog-ai-growth-marketing"><span class="kind">Industry report</span><h3>Industry report: how AI is changing growth marketing</h3><p>Where AI is already useful in growth marketing, where it still needs a person, and what to do in the next 90 days.</p><span class="more">Read the report</span></a>
+        <a class="card postcard" href="#blog-ai-crm"><span class="kind">Guide</span><h3>AI CRM: what it is and what it should do for your team</h3><p>An AI CRM is more than a chatbot on top of your pipeline. Here is what to expect, what to ask a vendor, and how to start.</p><span class="more">Read the guide</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="close">
+    <div class="frame">
+      <h2>Want this applied to your business?</h2>
+      <p>Book the Audit and we will show you where it fits in your funnel, systems and data.</p>
+      <a class="btn" href="#book-audit">Book the Audit</a>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="p-blog-ai-context-layer" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / <a href="#blog">Blog</a> / AI context layer</p>
+      <p class="eyebrow">Explainer</p>
+      <h1>What is an AI context layer, and why agents fail without one</h1>
+      <p class="sub">An AI agent is only as good as what it knows about your business. The context layer is how it knows.</p>
+    </div>
+  </section>
+  <section>
+    <div class="frame"><article class="post">
+      <p>Most companies that try AI agents hit the same wall. The demo works. Then the agent meets real data and starts giving answers that sound right and are wrong. It quotes last quarter's price. It treats a returning customer as new. It cannot tell a refund from a replacement. The model is not the problem. The agent simply does not know your business.</p>
+      <h2>What a context layer is</h2>
+      <p>A context layer is a connected map of your business that every agent reads from. It joins your customers, products, channels, rules and current numbers, which usually live in an ERP, a CRM, a marketing tool, a warehouse and people's heads. It gives each thing one definition, so "active customer", "margin" and "delivered" mean the same to every agent. Some teams call this a context graph, because it records how things relate: this customer bought this product through this channel at this price.</p>
+      <h2>Why agents fail without one</h2>
+      <ul class="ticks">
+        <li><strong>They start blank every time.</strong> Without shared context, each prompt has to re-explain the business, which is slow, costly and inconsistent.</li>
+        <li><strong>They disagree with each other.</strong> A pricing agent and an ad agent that read different numbers will work against each other.</li>
+        <li><strong>They cannot be checked.</strong> If an answer does not trace back to your data, nobody can test it before it reaches a customer.</li>
+        <li><strong>They are expensive.</strong> Sending the same background in every request burns tokens. Context held once and retrieved when needed costs less to run.</li>
+      </ul>
+      <h2>What a good one contains</h2>
+      <p>At minimum: clean definitions of your core terms, live connections to your systems of record, your business rules and approval limits, and a history the agent can learn from, such as past deals, orders and decisions. It also needs an owner on your side, because rules change and the layer has to change with them.</p>
+      <h2>Build it or start with one</h2>
+      <p>Building a context layer from scratch means joining systems, agreeing definitions and testing them against real questions. For most teams that is a month or more before the first agent does useful work. Digital Theory starts with the layer already built, through Meerkats AI, then tunes it to your industry and data. That is why we can audit in two hours and have the first agents live in about thirty days.</p>
+      <h2>Questions to ask any AI partner</h2>
+      <ul class="ticks">
+        <li>Where does the business context live, and who maintains it?</li>
+        <li>Can I see the data behind an agent's answer?</li>
+        <li>Which actions need my approval, and where is that enforced?</li>
+        <li>What happens to my data if we stop working together?</li>
+      </ul>
+      <p class="callout">The advantage in AI is not how many agents you run. It is the quality of the context they share.</p>
+    </article></div>
+  </section>
+  <section class="close"><div class="frame"><h2>See what a context layer would hold for your business.</h2><a class="btn" href="#book-audit">Book the Audit</a></div></section>
+</div>
+
+<div class="page" id="p-blog-ai-growth-marketing" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / <a href="#blog">Blog</a> / Growth marketing and AI</p>
+      <p class="eyebrow">Industry report</p>
+      <h1>Industry report: how AI is changing growth marketing</h1>
+      <p class="sub">Our read of where AI helps growth teams today, where it still needs a person, and what to do next. This is a point of view from our work, not survey data.</p>
+    </div>
+  </section>
+  <section>
+    <div class="frame"><article class="post">
+      <h2>The short version</h2>
+      <p>AI has made the repetitive parts of growth marketing faster and cheaper: producing variations, checking accounts, assembling reports. It has not removed the need for judgment about where to spend, what to say and when to stop. Teams that gain most connect AI to their own sales, stock and customer data. Teams that treat it as a faster copywriter gain less.</p>
+      <h2>Five shifts we see</h2>
+      <ul class="ticks">
+        <li><strong>Creative volume is no longer the bottleneck.</strong> Variations are quick to produce. The scarce skill is deciding which ones deserve spend, and spotting fatigue early.</li>
+        <li><strong>Spend follows stock and margin.</strong> Agents that read inventory and margin can pause ads on products that are about to sell out or sell at a loss, which a weekly review misses.</li>
+        <li><strong>Marketplaces and quick commerce are operational.</strong> Listing quality, price parity and content gaps decide results as much as ads do, and many consoles still need hands-on changes.</li>
+        <li><strong>Lifecycle gets more personal.</strong> Repeat-purchase and win-back journeys can be tailored to what a customer actually bought, on the channel they respond to.</li>
+        <li><strong>Reporting becomes a conversation.</strong> A daily brief that says what changed and why replaces the monthly deck nobody reads.</li>
+      </ul>
+      <h2>What still needs people</h2>
+      <p>Strategy, brand voice, pricing decisions and anything that commits budget or speaks to customers should have an approval step. Agents can draft and recommend. A person should decide, at least until a team has seen the agent's work for a few months.</p>
+      <h2>What holds teams back</h2>
+      <ul class="ticks">
+        <li>Data spread across ad platforms, stores, marketplaces and finance, with no shared definitions.</li>
+        <li>Agents bolted on one channel at a time, so none sees the whole picture.</li>
+        <li>No agreed baseline, so nobody can say what changed because of the agent.</li>
+      </ul>
+      <h2>What to do in the next 90 days</h2>
+      <ol class="steps">
+        <li><b>Join your data</b><span>Bring ad, store, marketplace and finance data into one place with shared definitions.</span></li>
+        <li><b>Lock a baseline</b><span>Agree today's numbers before any agent changes anything.</span></li>
+        <li><b>Start with approvals</b><span>Let agents draft changes and have your team approve them.</span></li>
+        <li><b>Widen carefully</b><span>Give agents more freedom only where their work has held up.</span></li>
+      </ol>
+      <p class="callout">Judge channels and campaigns by customers who stay and margin kept, not by clicks.</p>
+    </article></div>
+  </section>
+  <section class="close"><div class="frame"><h2>Find where your growth is leaking.</h2><a class="btn" href="#book-audit">Book the Audit</a></div></section>
+</div>
+
+<div class="page" id="p-blog-ai-crm" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / <a href="#blog">Blog</a> / AI CRM</p>
+      <p class="eyebrow">Guide</p>
+      <h1>AI CRM: what it is and what it should do for your team</h1>
+      <p class="sub">An AI CRM is not a chatbot added to your pipeline view. It is a CRM whose agents understand your accounts, history and rules.</p>
+    </div>
+  </section>
+  <section>
+    <div class="frame"><article class="post">
+      <p>Most CRMs hold a lot of data and give reps little help with it. Reps spend their week on research, updates and follow-ups, and the pipeline still goes stale. An AI CRM aims to take that work off them.</p>
+      <h2>What an AI CRM should do</h2>
+      <ul class="ticks">
+        <li><strong>Research accounts.</strong> Build a brief from your CRM history and public information before a call.</li>
+        <li><strong>Score leads honestly.</strong> Score against your own win and loss history, and explain why a lead ranks where it does.</li>
+        <li><strong>Draft outreach.</strong> Write emails and messages from account context, which the rep approves before anything is sent.</li>
+        <li><strong>Keep the pipeline clean.</strong> Flag stale deals, missing fields and stage mismatches, and propose the fixes.</li>
+        <li><strong>Support and finance.</strong> Answer common customer questions from your own policies, and match invoices to orders and chase overdue payments, with a person approving the actions that matter.</li>
+      </ul>
+      <h2>Why the context layer matters</h2>
+      <p>In most companies the same account lives in the CRM, the marketing tool, the ERP and a spreadsheet, and "qualified lead" means something different in each. An AI CRM built on a shared context layer joins those, so the scoring, research and outreach agents never disagree about an account.</p>
+      <h2>Questions to ask a vendor</h2>
+      <ul class="ticks">
+        <li>Does it connect to our ERP and marketing tools, or only the CRM?</li>
+        <li>Can we see why a lead was scored the way it was?</li>
+        <li>Which actions need a rep's approval?</li>
+        <li>Where is our data stored, and who can see it?</li>
+      </ul>
+      <h2>How to start</h2>
+      <ol class="steps">
+        <li><b>Audit</b><span>Map your funnel, systems and data, and lock a baseline.</span></li>
+        <li><b>Blueprint</b><span>Choose the first agents and the systems they connect to.</span></li>
+        <li><b>Deploy</b><span>Put the first agents live with approvals in place.</span></li>
+        <li><b>Compound</b><span>Add agents that run on the same context.</span></li>
+      </ol>
+      <p class="callout">Your reps should spend their time on buyers, not on tabs and data entry.</p>
+    </article></div>
+  </section>
+  <section class="close"><div class="frame"><h2>See what an AI CRM would do for your pipeline.</h2><a class="btn" href="#book-audit">Book the Audit</a></div></section>
+</div>
+
 <!-- ============ BOOK THE AUDIT ============ -->
 <div class="page" id="p-book-audit" hidden>
   <section class="bookbg">
@@ -1354,7 +1736,7 @@ footer a{color:var(--muted)}
 <footer>
   <div class="frame">
     <span>Digital Theory. AI transformation partner for mid-market companies. Powered by Meerkats AI.</span>
-    <span><a href="https://digitaltheory.co.in/pricing">Pricing</a> &middot; <a href="https://digitaltheory.co.in/case-studies">Case studies</a> &middot; <a href="https://digitaltheory.co.in/blog">Blog</a></span>
+    <span><a href="https://digitaltheory.co.in/pricing">Pricing</a> &middot; <a href="https://digitaltheory.co.in/case-studies">Case studies</a> &middot; <a href="#blog">Blog</a></span>
   </div>
 </footer>
 
@@ -1373,8 +1755,8 @@ footer a{color:var(--muted)}
      Leave it empty and the form only shows the thank-you dialog and stores nothing. */
   var FORM_ENDPOINT="";
 
-  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","seo","strategy","book-audit"];
-  var groups={rev:["revenue-services","growth-marketing","seo"],ind:["industries","d2c","b2b","b2c"]};
+  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","book-audit"];
+  var groups={rev:["revenue-services","growth-marketing"],ind:["industries","d2c","b2b","b2c"]};
   var titles={
     "home":"AI Transformation Partner for Mid-Market | Digital Theory",
     "revenue-services":"AI Revenue Services for D2C, B2B and B2C | Digital Theory",
@@ -1383,11 +1765,14 @@ footer a{color:var(--muted)}
     "b2b":"AI CRM & AI Agents for B2B Revenue Teams | Digital Theory",
     "b2c":"AI CRM & AI Agents for B2C Brands and Apps | Digital Theory",
     "growth-marketing":"Growth Marketing Services: D2C, B2B, B2C | Digital Theory",
-    "seo":"SEO, AEO & GEO Services | Digital Theory",
+    "blog":"Blog: AI context layer, growth marketing and AI CRM | Digital Theory",
+    "blog-ai-context-layer":"What is an AI context layer? | Digital Theory",
+    "blog-ai-growth-marketing":"Industry report: how AI is changing growth marketing | Digital Theory",
+    "blog-ai-crm":"AI CRM: what it is and what it should do | Digital Theory",
     "strategy":"Strategy & Intelligence Consulting | Digital Theory",
     "book-audit":"Book the Audit | Digital Theory"
   };
-  var anchorMap={"home-pricing":"home","home-compare":"home","home-build":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","seo-how":"seo","industries-pick":"industries","strategy-scope":"strategy"};
+  var anchorMap={"home-pricing":"home","home-compare":"home","home-build":"home","home-blog":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","industries-pick":"industries","strategy-scope":"strategy"};
 
   function show(){
     var h=(location.hash||"").replace("#","");var anchor=null;
@@ -1395,7 +1780,7 @@ footer a{color:var(--muted)}
     if(ids.indexOf(h)<0){h="home";}
     ids.forEach(function(id){var el=document.getElementById("p-"+id);if(el){el.hidden=(id!==h);}});
     document.querySelectorAll("nav a[data-nav]").forEach(function(a){
-      if(a.getAttribute("data-nav")===h){a.setAttribute("aria-current","page");}else{a.removeAttribute("aria-current");}
+      if(a.getAttribute("data-nav")===(h.indexOf("blog")===0?"blog":h)){a.setAttribute("aria-current","page");}else{a.removeAttribute("aria-current");}
     });
     document.querySelectorAll(".has-sub").forEach(function(g){
       var list=groups[g.getAttribute("data-group")]||[];
@@ -1416,6 +1801,53 @@ footer a{color:var(--muted)}
       [].forEach.call(r.children,function(c,i){if(c.tagName==="TD"&&heads[i]){c.setAttribute("data-label",heads[i]);}});
     });
   });
+
+  /* mobile: swipeable cards instead of long stacked tables */
+  document.querySelectorAll(".tablewrap").forEach(function(w){
+    var t=w.querySelector("table"); if(!t){return;}
+    var heads=[].map.call(t.querySelectorAll("thead th"),function(h){return h.textContent.trim();});
+    var rows=[].slice.call(t.querySelectorAll("tbody tr"));
+    var car=document.createElement("div"); car.className="mcar"; car.setAttribute("role","list");
+    function card(title,items,ours){
+      var c=document.createElement("div"); c.className="mcard"+(ours?" ours":""); c.setAttribute("role","listitem");
+      var h=document.createElement("h4"); h.textContent=title; c.appendChild(h);
+      items.forEach(function(it){
+        var r=document.createElement("div"); r.className="mrow";
+        var k=document.createElement("span"); k.className="k"; k.textContent=it[0];
+        var v=document.createElement("span"); v.className="v"; v.innerHTML=it[1];
+        r.appendChild(k); r.appendChild(v); c.appendChild(r);
+      });
+      return c;
+    }
+    if(t.classList.contains("cmp")){
+      var n=heads.length;
+      for(var j=n-1;j>=1;j--){
+        var items=rows.map(function(r){return [r.children[0].textContent.trim(), r.children[j]?r.children[j].innerHTML:""];});
+        car.appendChild(card(heads[j],items,j===n-1));
+      }
+    }else{
+      rows.forEach(function(r){
+        var cells=[].slice.call(r.children);
+        var items=[]; for(var i=1;i<cells.length;i++){items.push([heads[i]||"",cells[i].innerHTML]);}
+        car.appendChild(card(cells[0].textContent.trim(),items,false));
+      });
+    }
+    var dots=document.createElement("div"); dots.className="mdots"; dots.setAttribute("aria-hidden","true");
+    var cnt=car.children.length;
+    for(var d=0;d<cnt;d++){dots.appendChild(document.createElement("i"));}
+    var hint=document.createElement("p"); hint.className="mhint"; hint.textContent=t.classList.contains("cmp")?"Swipe to compare":"Swipe for more";
+    var box=document.createElement("div"); box.className="mwrap";
+    box.appendChild(car); box.appendChild(dots); if(cnt>1){box.appendChild(hint);}
+    w.parentNode.insertBefore(box,w.nextSibling);
+    function mark(){
+      var first=car.firstElementChild; if(!first){return;}
+      var step=first.getBoundingClientRect().width+12;
+      var idx=Math.min(cnt-1,Math.max(0,Math.round(car.scrollLeft/step)));
+      [].forEach.call(dots.children,function(e,i){e.className=(i===idx)?"on":"";});
+    }
+    car.addEventListener("scroll",mark,{passive:true}); mark();
+  });
+
   /* mobile menu */
   var topbar=document.querySelector("header.top"),burger=document.getElementById("burger");
   function setMenu(o){topbar.classList.toggle("open",o);burger.setAttribute("aria-expanded",o?"true":"false");}
