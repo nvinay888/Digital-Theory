@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Theory Website</title>
+<meta name="theme-color" content="#0c2b15">
 <meta name="description" content="Mid-market AI transformation partner. AI agents built into your ERP, CRM and warehouse. Audited in 2 hours, live in 30 days, priced on outcomes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,26 +14,26 @@
    Layout: sticky top bar, narrow reading column (68ch) inside a 1080px frame, comparison tables scroll sideways inside their own box. */
 :root{
   --paper:#ffffff;
-  --surface:#f6f7f1;
-  --ink:#0b0b0f;
-  --muted:#50545e;
-  --line:#e2e4da;
-  --accent:#c8f400;
-  --accent-ink:#0b0b0f;
-  --link:#3d5700;
-  --wash:#f2fbc2;
+  --surface:#f1eeea;
+  --ink:#0c2b15;
+  --muted:#5a5f5b;
+  --line:#d9d7d3;
+  --accent:#96f878;
+  --accent-ink:#0c2b15;
+  --link:#1d5f45;
+  --wash:#e4fbd9;
   --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --font-body:"Manrope","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0b0b0f;--link:#cdf51a;--wash:#242b0a;
+    --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0c2b15;--link:#cdf51a;--wash:#242b0a;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0b0b0f;--link:#cdf51a;--wash:#242b0a;
+  --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0c2b15;--link:#cdf51a;--wash:#242b0a;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -160,13 +161,13 @@ footer a{color:var(--muted)}
 }
 /* book the audit page */
 .bookbg{
-  --paper:#ffffff;--surface:#ffffff;--ink:#0b0b0f;--muted:#50545e;--line:#e2e4da;--link:#3d5700;--accent:#c8f400;--accent-ink:#0b0b0f;--wash:#f2fbc2;
+  --paper:#ffffff;--surface:#ffffff;--ink:#0c2b15;--muted:#5a5f5b;--line:#d9d7d3;--link:#1d5f45;--accent:#96f878;--accent-ink:#0c2b15;--wash:#e4fbd9;
   color:var(--ink);
   background-color:#ffffff;
   background-image:
-    radial-gradient(circle at 12% 8%,rgba(200,244,0,.65),transparent 38%),
-    radial-gradient(circle at 92% 30%,rgba(200,244,0,.45),transparent 40%),
-    radial-gradient(circle at 20% 95%,rgba(200,244,0,.5),transparent 42%),
+    radial-gradient(circle at 12% 8%,rgba(150,248,120,.65),transparent 38%),
+    radial-gradient(circle at 92% 30%,rgba(150,248,120,.45),transparent 40%),
+    radial-gradient(circle at 20% 95%,rgba(150,248,120,.5),transparent 42%),
     linear-gradient(rgba(11,11,15,.06) 1px,transparent 1px),
     linear-gradient(90deg,rgba(11,11,15,.06) 1px,transparent 1px);
   background-size:auto,auto,auto,44px 44px,44px 44px;
@@ -192,10 +193,10 @@ footer a{color:var(--muted)}
 /* dialog */
 .modal{position:fixed;inset:0;background:rgba(11,11,15,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
 .modal.open{display:flex}
-.modal .box{background:#fff;color:#0b0b0f;border:2px solid #0b0b0f;border-radius:16px;padding:32px;max-width:440px;width:100%;box-shadow:8px 8px 0 #c8f400}
+.modal .box{background:#fff;color:#0b0b0f;border:2px solid #0b0b0f;border-radius:16px;padding:32px;max-width:440px;width:100%;box-shadow:8px 8px 0 #96f878}
 .modal h2{font-size:1.6rem;margin-bottom:10px;color:#0b0b0f}
 .modal p{color:#50545e;margin-bottom:22px}
-.modal .btn{background:#c8f400;color:#0b0b0f;border-color:#0b0b0f;cursor:pointer;font:inherit;font-weight:700}
+.modal .btn{background:#96f878;color:#0b0b0f;border-color:#0b0b0f;cursor:pointer;font:inherit;font-weight:700}
 /* strategy and industries */
 .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .big{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
@@ -267,7 +268,7 @@ footer a{color:var(--muted)}
 @media (hover:none){.has-sub:hover>.sub{display:block}}
 
 /* ================= v3 enhancement layer: richer, brighter, more depth ================= */
-:root{--ink:#0a0a0c;--shadow:0 14px 34px rgba(10,10,12,.10);--shadow-lg:0 24px 60px rgba(10,10,12,.16)}
+:root{--ink:#0c2b15;--shadow:0 14px 34px rgba(12,43,21,.10);--shadow-lg:0 24px 60px rgba(12,43,21,.16)}
 body{background:#fff}
 h1{font-weight:800;letter-spacing:-.035em;line-height:1.03}
 h2{font-weight:800;letter-spacing:-.028em}
@@ -290,9 +291,9 @@ nav a:hover{background:var(--wash)}
 
 /* hero: glow + grid */
 .hero{position:relative;overflow:hidden;padding:84px 0 56px;background:
-  radial-gradient(900px 480px at 88% -8%,rgba(200,244,0,.55),transparent 62%),
-  radial-gradient(620px 420px at -6% 92%,rgba(200,244,0,.35),transparent 60%),
-  linear-gradient(rgba(10,10,12,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,12,.045) 1px,transparent 1px),#fff;
+  radial-gradient(900px 480px at 88% -8%,rgba(150,248,120,.55),transparent 62%),
+  radial-gradient(620px 420px at -6% 92%,rgba(150,248,120,.35),transparent 60%),
+  linear-gradient(rgba(12,43,21,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(12,43,21,.045) 1px,transparent 1px),#fff;
   background-size:auto,auto,44px 44px,44px 44px,auto}
 .hero h1{font-size:clamp(2.4rem,5vw,4.2rem);max-width:17ch}
 .hero .sub{font-size:1.2rem;color:#3d3f46;max-width:56ch}
@@ -304,7 +305,7 @@ nav a:hover{background:var(--wash)}
 .brief{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:10px 10px 0 var(--accent),var(--shadow-lg);position:relative}
 .briefhead{display:flex;gap:12px;align-items:flex-start}
 .live{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);margin-top:7px;animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,244,0,.9)}50%{box-shadow:0 0 0 9px rgba(200,244,0,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(150,248,120,.9)}50%{box-shadow:0 0 0 9px rgba(150,248,120,0)}}
 .brief h2{font-size:1.15rem;letter-spacing:-.01em}
 .brief h2::before{display:none}
 .brief .cap{color:var(--muted);font-size:.85rem;margin-top:2px}
@@ -316,7 +317,7 @@ nav a:hover{background:var(--wash)}
 .brief b{font-size:.98rem}
 .brief .t{grid-column:1;color:var(--muted);font-size:.9rem;line-height:1.4}
 .brief em{font-style:normal;font-size:.76rem;font-weight:800;background:var(--wash);border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;align-self:start;white-space:nowrap;grid-column:2;grid-row:1}
-.brief em.warn{background:#ffe9a8}
+.brief em.warn{background:#fdeeb3}
 .brief .foot{border-top:1px dashed var(--line);padding-top:12px;font-size:.85rem;color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -326,11 +327,11 @@ nav a:hover{background:var(--wash)}
 .stripGrid div{padding:30px 26px;border-left:1px solid rgba(255,255,255,.14)}
 .stripGrid div:first-child{border-left:0;padding-left:0}
 .stripGrid b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.03em;color:var(--accent);line-height:1}
-.stripGrid span{display:block;margin-top:8px;color:#d6d9cc;font-size:.95rem;line-height:1.4}
+.stripGrid span{display:block;margin-top:8px;color:#d4d8d1;font-size:.95rem;line-height:1.4}
 
 /* cards, boxes, tables */
-section.alt{background:linear-gradient(180deg,#f6f8ec,#f1f4e4)}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 0 rgba(10,10,12,.04);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+section.alt{background:linear-gradient(180deg,#f4f1ed,#f1eeea)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 0 rgba(12,43,21,.04);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
 .card::after{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--accent)}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ink)}
 .card .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);border:2px solid var(--ink);color:var(--ink);font-size:1.15rem;margin-bottom:14px}
@@ -339,7 +340,7 @@ section.alt{background:linear-gradient(180deg,#f6f8ec,#f1f4e4)}
 .big:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--accent)}
 .big h3{font-size:1.45rem}
 .tag{background:var(--accent);border:1.5px solid var(--ink);color:var(--ink);font-weight:800;border-radius:999px;padding:3px 14px}
-.steps li{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 0 rgba(10,10,12,.04)}
+.steps li{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 0 rgba(12,43,21,.04)}
 .steps li::before{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);border:2px solid var(--ink);color:var(--ink);font-size:1.1rem;margin-bottom:12px}
 .callout{background:var(--wash);border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--accent)}
 .quote{border:0;background:var(--ink);color:#fff;border-radius:20px;padding:28px 32px;max-width:none;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;position:relative}
@@ -350,8 +351,8 @@ thead th{background:#fff;border-bottom:2px solid var(--ink)}
 .cmp thead th:last-child{background:var(--accent);color:var(--ink);font-weight:800}
 .cmp td:last-child,.cmp th:last-child{background:var(--wash);border-left:3px solid var(--ink)}
 .cmp thead th:last-child,.cmp td:last-child{width:26%}
-tbody tr:hover td,tbody tr:hover th{background:#fbfdf0}
-.cmp tbody tr:hover td:last-child{background:#e7f89a}
+tbody tr:hover td,tbody tr:hover th{background:#f5fbf1}
+.cmp tbody tr:hover td:last-child{background:#cdf5bd}
 .seglinks a{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--accent);transition:transform .15s,box-shadow .15s}
 .seglinks a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--accent);border-color:var(--ink)}
 details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
@@ -361,14 +362,14 @@ summary::after{display:grid;place-items:center;width:28px;height:28px;border-rad
 
 /* closing band + footer */
 .close{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:84px 0}
-.close::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(200,244,0,.55),transparent 66%)}
+.close::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(150,248,120,.55),transparent 66%)}
 .close .frame{position:relative}
 .close h2{color:#fff;font-size:clamp(2rem,4.4vw,3.4rem);max-width:20ch}
 .close h2::before{display:none}
 .close .btn{background:var(--accent);color:var(--ink);box-shadow:0 4px 0 #fff;border-color:#fff}
 .close .btn:hover{box-shadow:0 6px 0 #fff}
-footer{background:#050506;color:#cfd3c2;border-top:0}
-footer a{color:#cfd3c2}
+footer{background:#071a0d;color:#d4d8d1;border-top:0}
+footer a{color:#d4d8d1}
 
 /* book page polish */
 .formcard{border-radius:22px;box-shadow:10px 10px 0 var(--accent),var(--shadow-lg)}
@@ -381,6 +382,35 @@ footer a{color:#cfd3c2}
 @media (max-width:700px){.hero{padding:44px 0 36px}.brief{box-shadow:6px 6px 0 var(--accent),var(--shadow)}.stripGrid div{padding:20px 14px}.quote{padding:22px}.close{padding:56px 0}.tablewrap{border:0;box-shadow:none;background:transparent}tbody tr{border:2px solid var(--ink)!important;border-radius:14px}.cmp td:last-child,.cmp th:last-child{border-left:0}.cmp thead th:last-child,.cmp td:last-child{width:100%}}
 @media (min-width:900px){#d2c-agents .grid,#b2c-agents .grid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.brief li{animation:none;opacity:1}.live{animation:none}.card,.big,.btn,.seglinks a{transition:none}}
+
+/* ===== BCG-inspired colour coding =====
+   Ivory #f1eeea (surfaces) · Midnight Green #0c2b15 (ink, bands) · Pulse Green #21bf61 (secondary accent) · Fresh Green #96f878 (fills, actions)
+   Supporting: Dark green #1d5f45 (links), Saffron #e8ab00 (caution). */
+:root{--pulse:#21bf61;--saffron:#e8ab00;--ivory:#f1eeea;--midnight:#0c2b15;--fresh:#96f878}
+body{color:#212427}
+h1,h2,h3,.brand,summary{color:var(--midnight)}
+.card::after{background:var(--pulse)}
+.live{background:var(--pulse)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(33,191,97,.7)}50%{box-shadow:0 0 0 9px rgba(33,191,97,0)}}
+.brief li::before{background:var(--pulse)}
+.brief ol::before{background:var(--midnight)}
+.ticks li::before{background:var(--pulse)}
+.brief em.warn{background:#fdeeb3;border-color:var(--saffron)}
+.hero{background:
+  radial-gradient(900px 480px at 88% -8%,rgba(150,248,120,.55),transparent 62%),
+  radial-gradient(620px 420px at -6% 92%,rgba(33,191,97,.20),transparent 60%),
+  linear-gradient(rgba(12,43,21,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(12,43,21,.04) 1px,transparent 1px),#fff;
+  background-size:auto,auto,44px 44px,44px 44px,auto}
+.close::before{background:radial-gradient(circle,rgba(33,191,97,.55),transparent 66%)}
+.strip{background:var(--midnight)}
+.stripGrid b{color:var(--fresh)}
+.btn{box-shadow:0 4px 0 var(--midnight)}
+.close .btn{background:var(--fresh);color:var(--midnight);box-shadow:0 4px 0 #fff}
+.quote{background:var(--midnight)}
+.quote::before{background:var(--fresh)}
+footer{background:#071a0d}
+.bookbg{background-image:radial-gradient(circle at 8% 6%,rgba(150,248,120,.7),transparent 40%),radial-gradient(circle at 96% 38%,rgba(33,191,97,.25),transparent 42%),radial-gradient(circle at 14% 98%,rgba(150,248,120,.5),transparent 44%),linear-gradient(rgba(12,43,21,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(12,43,21,.06) 1px,transparent 1px)}
+.steps li::before,.card .num{background:var(--fresh)}
 </style>
 </head>
 <body>
