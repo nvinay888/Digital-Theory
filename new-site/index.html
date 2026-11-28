@@ -534,6 +534,22 @@ a.card.postcard{display:block;text-decoration:none;color:inherit}
 .post p{margin:0 0 18px;font-size:1.08rem;line-height:1.7}
 .post .ticks,.post .steps{margin:0 0 18px}
 .post .callout{margin-top:32px}
+
+/* ===== v7: pure white canvas; variety through panels, rules and one green band — no grey tints ===== */
+html,body,.hero,.strip,section,section.alt,footer,.top,.bookbg,.tablewrap,.brief,.card,.big,.steps li,.seglinks a,details,.formcard,.nextsteps li,thead th,.stickycta{background-color:#fff}
+.hero{background-image:none}
+.bookbg{background-image:none;border-bottom:1px solid var(--rule)}
+section.alt{background:#fff;border:0}
+section{padding:80px 0}
+/* alternating sections become a raised white panel on the white page */
+section.alt>.frame{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--pulse);border-radius:28px;padding:56px;box-shadow:0 30px 80px rgba(12,43,21,.07)}
+.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.card,.big,.seglinks a,details,.steps li{background:#fff}
+section.alt .card,section.alt .steps li,section.alt details,section.alt .seglinks a{border-color:#cfd3cf}
+tbody tr:hover td,tbody tr:hover th{background:#fff}
+.cmp tbody tr:hover td:last-child{background:var(--pulse-tint)}
+@media (max-width:1000px){section.alt>.frame{padding:36px 28px}}
+@media (max-width:700px){section{padding:44px 0}section.alt>.frame{padding:26px 18px;border-radius:20px;width:calc(100% - 32px)}tbody th{background:var(--pulse-tint)}}
 </style>
 </head>
 <body>
