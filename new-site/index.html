@@ -550,6 +550,28 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
 .cmp tbody tr:hover td:last-child{background:var(--pulse-tint)}
 @media (max-width:1000px){section.alt>.frame{padding:36px 28px}}
 @media (max-width:700px){section{padding:44px 0}section.alt>.frame{padding:26px 18px;border-radius:20px;width:calc(100% - 32px)}tbody th{background:var(--pulse-tint)}}
+
+/* ===== mobile comparison: swipeable cards ===== */
+.mwrap{display:none}
+@media (max-width:700px){
+  .tablewrap{display:none!important}
+  .mwrap{display:block;margin:0 -20px}
+  section.alt .mwrap{margin:0 -18px}
+  .mcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mcar::-webkit-scrollbar{display:none}
+  .mcard{flex:0 0 84%;scroll-snap-align:center;background:var(--panel,#fff);border:1px solid var(--rule);border-radius:18px;padding:14px 16px}
+  .mcard.ours{background:var(--pulse-tint);border:2px solid var(--pulse)}
+  .mcard h4{font-family:var(--font-display);font-size:1.05rem;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--rule);color:var(--ink)}
+  .mcard.ours h4::after{content:"Our approach";display:inline-block;margin-left:10px;font-size:.72rem;font-weight:800;background:var(--pulse);color:#04130a;border-radius:999px;padding:2px 10px;vertical-align:middle}
+  .mrow{padding:6px 0;border-bottom:1px solid var(--rule)}
+  .mrow:last-child{border-bottom:0}
+  .mrow .k{display:block;font-size:.74rem;font-weight:800;color:var(--pulse-text);margin-bottom:1px}
+  .mrow .v{display:block;font-size:.88rem;line-height:1.38}
+  .mdots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+  .mdots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+  .mdots i.on{background:var(--pulse);width:20px;border-radius:99px}
+  .mhint{text-align:center;font-size:.82rem;color:var(--muted);margin:6px 0 0}
+}
 </style>
 </head>
 <body>
@@ -1779,6 +1801,53 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
       [].forEach.call(r.children,function(c,i){if(c.tagName==="TD"&&heads[i]){c.setAttribute("data-label",heads[i]);}});
     });
   });
+
+  /* mobile: swipeable cards instead of long stacked tables */
+  document.querySelectorAll(".tablewrap").forEach(function(w){
+    var t=w.querySelector("table"); if(!t){return;}
+    var heads=[].map.call(t.querySelectorAll("thead th"),function(h){return h.textContent.trim();});
+    var rows=[].slice.call(t.querySelectorAll("tbody tr"));
+    var car=document.createElement("div"); car.className="mcar"; car.setAttribute("role","list");
+    function card(title,items,ours){
+      var c=document.createElement("div"); c.className="mcard"+(ours?" ours":""); c.setAttribute("role","listitem");
+      var h=document.createElement("h4"); h.textContent=title; c.appendChild(h);
+      items.forEach(function(it){
+        var r=document.createElement("div"); r.className="mrow";
+        var k=document.createElement("span"); k.className="k"; k.textContent=it[0];
+        var v=document.createElement("span"); v.className="v"; v.innerHTML=it[1];
+        r.appendChild(k); r.appendChild(v); c.appendChild(r);
+      });
+      return c;
+    }
+    if(t.classList.contains("cmp")){
+      var n=heads.length;
+      for(var j=n-1;j>=1;j--){
+        var items=rows.map(function(r){return [r.children[0].textContent.trim(), r.children[j]?r.children[j].innerHTML:""];});
+        car.appendChild(card(heads[j],items,j===n-1));
+      }
+    }else{
+      rows.forEach(function(r){
+        var cells=[].slice.call(r.children);
+        var items=[]; for(var i=1;i<cells.length;i++){items.push([heads[i]||"",cells[i].innerHTML]);}
+        car.appendChild(card(cells[0].textContent.trim(),items,false));
+      });
+    }
+    var dots=document.createElement("div"); dots.className="mdots"; dots.setAttribute("aria-hidden","true");
+    var cnt=car.children.length;
+    for(var d=0;d<cnt;d++){dots.appendChild(document.createElement("i"));}
+    var hint=document.createElement("p"); hint.className="mhint"; hint.textContent=t.classList.contains("cmp")?"Swipe to compare":"Swipe for more";
+    var box=document.createElement("div"); box.className="mwrap";
+    box.appendChild(car); box.appendChild(dots); if(cnt>1){box.appendChild(hint);}
+    w.parentNode.insertBefore(box,w.nextSibling);
+    function mark(){
+      var first=car.firstElementChild; if(!first){return;}
+      var step=first.getBoundingClientRect().width+12;
+      var idx=Math.min(cnt-1,Math.max(0,Math.round(car.scrollLeft/step)));
+      [].forEach.call(dots.children,function(e,i){e.className=(i===idx)?"on":"";});
+    }
+    car.addEventListener("scroll",mark,{passive:true}); mark();
+  });
+
   /* mobile menu */
   var topbar=document.querySelector("header.top"),burger=document.getElementById("burger");
   function setMenu(o){topbar.classList.toggle("open",o);burger.setAttribute("aria-expanded",o?"true":"false");}
