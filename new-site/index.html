@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Theory Website</title>
+<meta name="description" content="Mid-market AI transformation partner. AI agents built into your ERP, CRM and warehouse. Audited in 2 hours, live in 30 days, priced on outcomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: ink-and-paper with one cobalt accent; Digital Theory column gets a pale cobalt wash.
+   Layout: sticky top bar, narrow reading column (68ch) inside a 1080px frame, comparison tables scroll sideways inside their own box. */
+:root{
+  --paper:#ffffff;
+  --surface:#f6f7f1;
+  --ink:#0b0b0f;
+  --muted:#50545e;
+  --line:#e2e4da;
+  --accent:#c8f400;
+  --accent-ink:#0b0b0f;
+  --link:#3d5700;
+  --wash:#f2fbc2;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Manrope","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0b0b0f;--link:#cdf51a;--wash:#242b0a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0b0b0f;--surface:#17171c;--ink:#f3f3f0;--muted:#a3a5ad;--line:#2a2b32;--accent:#cdf51a;--accent-ink:#0b0b0f;--link:#cdf51a;--wash:#242b0a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.frame{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:700}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.read{max-width:68ch}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .frame{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-top:12px;padding-bottom:12px}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
+.brand span{color:var(--ink);background:var(--accent);padding:0 6px;border-radius:5px;margin-left:2px;color:var(--accent-ink)}
+nav{display:flex;flex-wrap:wrap;gap:4px 4px;flex:1}
+nav a{font-size:.92rem;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav a:hover{color:var(--ink);background:var(--wash)}
+nav a[aria-current="page"]{color:var(--ink);background:var(--wash)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;border:2px solid var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.92rem}
+
+/* sections */
+.page[hidden]{display:none}
+section{padding:56px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--link);margin-bottom:14px}
+.hero{padding:64px 0 48px}
+.hero h1{max-width:20ch}
+.hero .sub{font-size:1.15rem;color:var(--muted);max-width:60ch;margin-top:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding:0;list-style:none}
+.proof li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600}
+.lead{font-size:1.1rem;color:var(--muted);margin-top:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack>*+*{margin-top:0}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.sec-head p{color:var(--muted);max-width:68ch}
+
+/* cards and lists */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+.card .num{font-family:var(--font-display);font-weight:700;font-size:2rem;color:var(--link);line-height:1;display:block;margin-bottom:10px}
+.quote{border-left:6px solid var(--accent);padding:6px 0 6px 20px;font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-top:28px;max-width:34ch}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--ink)}
+.ticks strong{color:var(--ink)}
+.callout{background:var(--wash);border-radius:12px;padding:20px 22px;margin-top:24px;max-width:72ch;font-weight:600}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.steps li::before{content:"0" counter(s);font-family:var(--font-display);font-weight:700;color:var(--link);font-size:1.6rem;display:block;margin-bottom:6px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:.96rem}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font-family:var(--font-display);font-size:.95rem;background:var(--paper);white-space:nowrap}
+tbody th{font-weight:700;width:16%}
+.cmp td:last-child,.cmp th:last-child{background:var(--wash);font-weight:600;border-left:3px solid var(--accent)}
+.cmp thead th:last-child{background:var(--accent);color:var(--accent-ink)}
+.cmp thead th:last-child{color:var(--ink)}
+.cmp.wide{min-width:900px}
+.note{color:var(--muted);font-size:.9rem;margin-top:12px}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:1.04rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--link);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--muted);max-width:68ch}
+
+/* closing */
+.close{background:var(--ink);color:var(--paper);text-align:left}
+.close h2{color:var(--paper);max-width:22ch}
+.close p{color:var(--paper);opacity:.85;max-width:60ch;margin-top:16px}
+.close .btn{margin-top:24px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:root[data-theme="dark"] .close,
+:root:not([data-theme="light"]) .close{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .close{background:var(--surface);border-top:1px solid var(--line)}}
+:root[data-theme="dark"] .close{background:var(--surface);border-top:1px solid var(--line)}
+
+footer{padding:36px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer .frame{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:var(--muted)}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:18px}
+.crumbs a{color:var(--muted)}
+.seglinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.seglinks a{display:block;flex:1 1 220px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.seglinks a:hover{border-color:var(--accent)}
+.seglinks b{display:block;font-family:var(--font-display);font-size:1.15rem}
+.seglinks span{color:var(--muted);font-size:.93rem}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:40px 0}
+  .hero{padding:40px 0 32px}
+  nav a{padding:6px 8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="frame">
+    <a class="brand" href="#home">Digital<span>Theory</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#revenue-services" data-nav="revenue-services">Revenue Services</a>
+      <a href="#d2c" data-nav="d2c">D2C</a>
+      <a href="#b2b" data-nav="b2b">B2B</a>
+      <a href="#b2c" data-nav="b2c">B2C</a>
+      <a href="#growth-marketing" data-nav="growth-marketing">Growth Marketing</a>
+      <a href="#seo" data-nav="seo">SEO, AEO and GEO</a>
+    </nav>
+    <a class="btn small" href="https://digitaltheory.co.in/audit">Book the audit</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<div class="page" id="p-home">
+  <section class="hero">
+    <div class="frame">
+      <p class="eyebrow">AI transformation partner for mid-market companies</p>
+      <h1>AI that runs inside your business, not next to it.</h1>
+      <p class="sub">Digital Theory builds AI agents into your ERP, CRM and data warehouse, on a context graph we have already built. We audit in 2 hours, blueprint in 5 days, deploy in 30, and price on the growth we create.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+        <a class="btn ghost" href="#home-pricing">See how we charge</a>
+      </div>
+      <ul class="proof">
+        <li>Works with SAP Business One, Odoo, Salesforce and Salesforce Marketing Cloud</li>
+        <li>Priced on outcomes, with a floor, a cap and a clawback</li>
+        <li>Powered by Meerkats AI, so there is no build-from-scratch month</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Your team has ChatGPT. Your business still runs the same way.</h2>
+        <p>Mid-market companies are stuck in the middle. Too big to run on spreadsheets and goodwill, too small to hire an AI research team. So the AI budget goes into licences, pilots and a few enthusiastic people on the team. Three things then go wrong.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="num">1</span><h3>It can't reach your systems.</h3><p>A chat window doesn't know your SAP orders, your Salesforce pipeline or your stock position.</p></div>
+        <div class="card"><span class="num">2</span><h3>It doesn't remember.</h3><p>Every prompt starts from zero. Your business context lives in people's heads.</p></div>
+        <div class="card"><span class="num">3</span><h3>Nothing is measured.</h3><p>Six months in, no one can say what the AI has earned or saved.</p></div>
+      </div>
+      <p class="quote">Two hours will tell you more than a quarter of pilots.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Our edge</p>
+        <h2>Most AI partners start by building your context. We start with it done.</h2>
+        <p>An AI agent is only as good as what it knows about your business: your customers, products, channels, rules and current numbers. Joining that into one connected map, a context graph, is the slow part. Built from scratch it usually takes at least a month, before a single agent does useful work.</p>
+        <p>We have already built that layer. Digital Theory is powered by Meerkats AI, our own business context layer. It connects your data and knowledge, defines how your business terms relate, keeps current state and rules up to date, and reuses that context across every agent we deploy.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Building context from scratch</th><th>Digital Theory on Meerkats</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Context graph</th><td>Built before the first agent, usually a month or more</td><td>Already built. We map your systems onto it during the Blueprint</td></tr>
+            <tr><th scope="row">First agent live</th><td>After the context build is done</td><td>Within 30 days of the audit</td></tr>
+            <tr><th scope="row">Second and third agent</th><td>Often rework the context again</td><td>Reuse the same context, so each one costs less</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="ticks" style="margin-top:28px">
+        <li><strong>You skip the first month.</strong> The platform, the data model and the connectors exist before we meet you.</li>
+        <li><strong>Your agents agree with each other.</strong> One set of definitions and rules, not one per tool.</li>
+        <li><strong>Each new agent is cheaper.</strong> It starts with context instead of building it.</li>
+      </ul>
+      <p class="callout">The advantage in AI is not how many agents you run. It is the quality of the business context they share. We have that context layer built, so you start ahead.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="home-compare">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">How we compare</p>
+        <h2>There are four ways to automate your business. Only one starts with your business already understood.</h2>
+        <p>You can prompt Claude directly, wire workflows in n8n, chain apps with a tool like Zapier, or buy ready-made agent apps. Each works. Each leaves you to supply the context, the upkeep and the bill. Digital Theory starts with the context built and prices on the result.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp wide">
+          <thead><tr><th></th><th>Claude, used directly</th><th>n8n and workflow builders</th><th>Zapier-style automation tools</th><th>Off-the-shelf agent apps</th><th>Digital Theory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Business context</th><td>Starts blank each chat; you re-explain your business</td><td>None. Moves data between steps without understanding it</td><td>None. Passes fields between apps</td><td>Each app knows only its own data</td><td>A context layer already built and shared by every agent</td></tr>
+            <tr><th scope="row">Who builds and maintains it</th><td>You, prompt by prompt</td><td>Your team builds each workflow and connector</td><td>You build and fix each automation</td><td>The vendor, for one fixed use case</td><td>We build it. Your team maintains it through plain-language rules</td></tr>
+            <tr><th scope="row">Reliability</th><td>Answers can vary from run to run</td><td>Steps are reliable, but any AI step is only as good as its input</td><td>Reliable until an app changes</td><td>Reliable inside a narrow use case</td><td>Agents share one set of definitions and act with your approval</td></tr>
+            <tr><th scope="row">Running cost</th><td>You pay for tokens, and re-sending context adds up</td><td>Platform fee, engineering time and tokens</td><td>Fees that grow with each task</td><td>Fees per seat or per agent, one app at a time</td><td>Up to 40% lower AI token costs for teams already running AI on their data</td></tr>
+            <tr><th scope="row">Pricing model</th><td>Usage-based, so the bill swings month to month</td><td>Subscription plus build time</td><td>Subscription tiers by task volume</td><td>Subscription per seat or per agent</td><td>Outcome contract: locked baseline, floor, cap, clawback</td></tr>
+            <tr><th scope="row">Time to first result</th><td>Fast to try, not production-ready</td><td>Weeks per workflow</td><td>Days per simple automation</td><td>Days, for the one use case</td><td>Audit in 2 hours, first agents live in 30 days</td></tr>
+            <tr><th scope="row">Your next automation</th><td>Start from scratch</td><td>Build another workflow</td><td>Build another automation</td><td>Buy another app</td><td>Runs on the same context, so each one costs less</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The first four columns describe how each route typically works. A strong in-house team can set any of them up well; the difference is the context and effort they start without. Every other route makes you build the context. We already did.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">How we work</p>
+        <h2>Two hours to a baseline, thirty days to production.</h2>
+        <p>One engine, four stages. You can stop after any of them.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Audit (2 hours)</b><span>We map your funnel, systems and data with your team, and set a locked baseline. You leave with a Value Baseline Memo: where the money is leaking and what it is worth.</span></li>
+        <li><b>Blueprint (5 days)</b><span>We design the agents, name the systems they connect to, and agree the metric each one moves. You get a Growth Engine Blueprint with owners and a price.</span></li>
+        <li><b>Deploy (30 days)</b><span>First agents go live inside your ERP, CRM and warehouse, with an eval suite so you can check them. You own the evals.</span></li>
+        <li><b>Compound (ongoing)</b><span>We add agents, retune against the baseline and report quarterly. Month twelve costs less than month one, because the context is already built.</span></li>
+      </ol>
+      <div class="grid" style="margin-top:20px">
+        <div class="card"><h3>It reaches your systems.</h3><p>Agents read and write to SAP Business One, Odoo, Salesforce and Salesforce Marketing Cloud.</p></div>
+        <div class="card"><h3>It remembers.</h3><p>One context graph holds your customers, products, channels and rules. It is already built on Meerkats, so each agent starts with context on day one.</p></div>
+        <div class="card"><h3>It is measured.</h3><p>Every agent has a baseline, a number it moves and a quarterly certification.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">What we transform</p>
+        <h2>Four services, one operating model.</h2>
+        <p>Start where the money is. Add the rest when it pays.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Service</th><th>What a mid-market buyer gets</th><th>First agent we usually deploy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#revenue-services">Revenue Services</a></th><td>More pipeline and repeat revenue from the same spend</td><td>Lead scoring and follow-up; SEO and GEO; retention nudges</td></tr>
+            <tr><th scope="row">Strategy &amp; Intelligence</th><td>A clear read on market, margin and where to invest</td><td>Market and competitor monitor tied to your sales data</td></tr>
+            <tr><th scope="row">Implementation &amp; Systems</th><td>Your ERP and CRM set up so agents can use them</td><td>SAP Business One, Odoo, Salesforce or Salesforce Marketing Cloud clean-up and integration</td></tr>
+            <tr><th scope="row">Product &amp; Platform Engineering</th><td>Custom apps and platforms when off-the-shelf will not do</td><td>Internal tool or customer app built on your data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Start with one row. Add another when the first has paid for itself. Every row follows the same Audit, Blueprint, Deploy, Compound cycle and the same outcome pricing.</p>
+      <div class="seglinks">
+        <a href="#growth-marketing"><b>Growth Marketing</b><span>Paid, marketplace, quick-commerce and lifecycle growth, run by our team.</span></a>
+        <a href="#seo"><b>SEO, AEO and GEO</b><span>Be found on Google and quoted in answers.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="home-pricing">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>If you don't grow, we don't get paid what we hoped to.</h2>
+        <p>Most AI vendors bill for effort and leave you to find the result. We publish the tiers and tie the larger part of our fee to the number we move.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Start with the audit.</h3><p>The 2-hour Growth Audit is where every engagement begins.</p></div>
+        <div class="card"><h3>Baseline.</h3><p>We lock the starting number with you before any agent goes live, so no one argues about it later.</p></div>
+        <div class="card"><h3>Verification.</h3><p>Results are checked against your own systems, not our dashboards.</p></div>
+        <div class="card"><h3>Floor and cap.</h3><p>A minimum fee covers our cost to run. A cap stops the bill growing past what the result is worth.</p></div>
+        <div class="card"><h3>Clawback.</h3><p>If the agreed number does not move, part of our fee comes back.</p></div>
+      </div>
+      <p class="note">A typical agency bills for hours and reports on activity. We bill on verified value and show our workings. <a href="https://digitaltheory.co.in/pricing">See all five tiers</a>.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>The questions a mid-market buyer asks first.</h2>
+      </div>
+      <details open><summary>Why can't we just use ChatGPT or Copilot?</summary><p>They are good for thinking and drafting. They can't read your ERP, remember your business, or show what they earned. We build agents that sit inside your systems and report against a baseline.</p></details>
+      <details><summary>We don't have an AI team. Is that a problem?</summary><p>No, that is who we work for. We design, build and run the agents. You keep the blueprint, the evals and the code, so you can take it in-house later.</p></details>
+      <details><summary>Do we have to replace our ERP or CRM?</summary><p>No. We work with SAP Business One, Odoo, Salesforce and Salesforce Marketing Cloud as they are. If the data is a mess, we clean it as part of the Blueprint.</p></details>
+      <details><summary>What is a context graph, and why does it matter?</summary><p>It is one connected map of your customers, products, channels, rules and current numbers. Agents without it guess. Agents with it act on how your business actually works. Building one usually takes a month or more, and we have already built the layer, so you skip that step.</p></details>
+      <details><summary>How fast will we see something live?</summary><p>The audit takes 2 hours, the Blueprint 5 days, and the first agents go live in 30 days.</p></details>
+      <details><summary>What does it cost, and what if it doesn't work?</summary><p>The audit is the entry point. After that, fees are tied to a locked baseline, with a floor, a cap and a clawback.</p></details>
+      <details><summary>Is our data safe?</summary><p>Agents run only with the access you grant.</p></details>
+      <details><summary>What do we keep if we stop working with you?</summary><p>The blueprint, the eval suite, and the agents' code and configuration.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Two hours will tell you more than a quarter of pilots.</h2>
+      <p>Bring your sales lead and whoever owns your ERP. In 2 hours we will show you where growth is leaking, what it is worth, and what we would build first. If it is not useful, you have lost an afternoon.</p>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ REVENUE SERVICES HUB ============ -->
+<div class="page" id="p-revenue-services" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="eyebrow">Revenue Services</p>
+      <h1>AI revenue services for D2C, B2B and B2C growth teams</h1>
+      <p class="sub">Digital Theory is the AI transformation partner for revenue teams. We build your AI CRM (or connect the tools you already use, if you are D2C) on a context layer we have already built, join your channels into one dashboard, and run AI agents on top. Pick your model below. The same engine runs all three, and we can cut your existing AI token costs by up to 40%.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+        <a class="btn ghost" href="#hub-choose">Choose your segment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="hub-choose">
+    <div class="frame">
+      <div class="sec-head">
+        <h2>Same context layer, three ways to sell.</h2>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Segment</th><th>Who it is for</th><th>What we build first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#d2c">D2C</a></th><td>Brands that sell direct to consumers on their own store, marketplaces and quick commerce</td><td>A 10-channel dashboard with operations, delivery and finance data, and 80+ agents that work together as one team. No CRM needed</td></tr>
+            <tr><th scope="row"><a href="#b2b">B2B</a></th><td>Companies with a sales team and a longer buying cycle: SaaS, services, manufacturing, distribution</td><td>AI CRM with pipeline context, lead research and scoring, outreach drafting, and AI search (GEO) agents</td></tr>
+            <tr><th scope="row"><a href="#b2c">B2C</a></th><td>Consumer businesses that sell services or subscriptions, or run many branches: apps, edtech, clinics, retail chains</td><td>AI CRM, lifecycle and win-back journeys, channel and creative scoring, and support agents</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Not sure which fits?</strong> If you sell a product brand direct, start with D2C. If a salesperson closes the deal, start with B2B. If customers sign up or subscribe themselves, start with B2C.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head"><h2>What is the same on every page.</h2></div>
+      <div class="grid">
+        <div class="card"><h3>A context layer that is already built,</h3><p>so you skip the first month.</p></div>
+        <div class="card"><h3>Audit, Blueprint, Deploy, Compound,</h3><p>with the audit in 2 hours and the first agents in 30 days.</p></div>
+        <div class="card"><h3>Outcome pricing,</h3><p>with a locked baseline, a floor, a cap and a clawback.</p></div>
+        <div class="card"><h3>Up to 40% lower AI token costs</h3><p>if you already run AI on your data.</p></div>
+      </div>
+      <h3 style="margin-top:40px">Services that run across all three</h3>
+      <div class="seglinks">
+        <a href="#growth-marketing"><b>Growth Marketing</b><span>Performance, marketplace, lifecycle and creative, run by our team.</span></a>
+        <a href="#seo"><b>SEO, AEO and GEO</b><span>Be found on Google and quoted by AI tools.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head"><h2>Questions about choosing a segment.</h2></div>
+      <details open><summary>Which segment page should we start with?</summary><p>Start with the one that matches how you sell. D2C brands sell a product direct to consumers. B2B companies close deals through a sales team. B2C businesses sign up customers for a service or subscription.</p></details>
+      <details><summary>Do we get a different system for each segment?</summary><p>No. The context layer, the AI CRM and the agent framework are the same. What changes is the first set of agents we deploy.</p></details>
+      <details><summary>Can we run more than one segment?</summary><p>Yes. A brand with a D2C store and a wholesale arm can run both on one context layer.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Two hours will tell you more than a quarter of pilots.</h2>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ D2C ============ -->
+<div class="page" id="p-d2c" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / <a href="#revenue-services">Revenue Services</a> / D2C</p>
+      <p class="eyebrow">Revenue Services for D2C brands</p>
+      <h1>AI transformation partner for D2C brands: one context layer, every agent</h1>
+      <p class="sub">Digital Theory is the AI transformation partner for D2C brands. Most D2C teams run on marketplaces, quick commerce, ad accounts, an email tool, WhatsApp and a finance sheet, with no CRM in the middle. We connect all of it, plus your operations, delivery and finance data, into one D2C context layer. The context is already built, so you build and train nothing. Then 80+ agents work together on top of it as one team, from listings and pricing to ads, retention, operations and finance.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+        <a class="btn ghost" href="#d2c-agents">See the agents</a>
+      </div>
+      <ul class="proof">
+        <li>Amazon, Flipkart, Blinkit, Zepto, Instamart, Meta, Google, Shopify, Myntra and Meesho connected</li>
+        <li>Powered by Meerkats AI, our own context layer</li>
+        <li>Cut your existing AI token costs by up to 40%</li>
+        <li>80+ agents that work together as one team</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Your D2C context is already built</p>
+        <h2>You do not build the context or train a model. We already did.</h2>
+        <p>Most D2C brands do not have a CRM. You run on marketplaces, quick commerce, ad accounts, a retention tool for email and WhatsApp, an ops sheet and an accounts tool. Each holds one piece of the truth. Connecting them is the slow part, and teaching AI how a D2C business works is slower still.</p>
+        <p>We have already built the D2C context layer, on Meerkats AI. It knows how products, channels, orders, deliveries and margins relate. We connect your sources to it, build the agents you need, and set it up so your team can maintain it without us.</p>
+      </div>
+      <ul class="ticks">
+        <li><strong>Everything connected.</strong> Channel, operations, delivery and financial data in one place.</li>
+        <li><strong>Nothing to train.</strong> The D2C context exists before we meet you.</li>
+        <li><strong>Easy to maintain.</strong> Definitions and rules in plain language that your team can read and change.</li>
+        <li><strong>Ready for what you want next.</strong> Because the system already knows your business, any new automation runs on the same context. We can build it for you.</li>
+        <li><strong>Your retention tools stay.</strong> Your email and WhatsApp tools keep running. Agents plan the journeys inside them.</li>
+      </ul>
+      <p class="note"><a href="#home">Read how the context layer works</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">One unified dashboard</p>
+        <h2>One dashboard for every channel, and the operations, delivery and finance data behind it.</h2>
+        <p>We connect your marketplaces, quick-commerce platforms, ad accounts and store into one data layer, then add the data that explains the numbers: orders, deliveries and money. Sales, spend, listings, prices, fulfilment and margin sit side by side, with one set of definitions.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Data</th><th>Sources</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Marketplaces</th><td>Amazon, Flipkart, Myntra, Meesho</td></tr>
+            <tr><th scope="row">Quick commerce</th><td>Blinkit, Zepto, Instamart</td></tr>
+            <tr><th scope="row">Ads and store</th><td>Meta, Google, Shopify</td></tr>
+            <tr><th scope="row">Operations</th><td>Order and fulfilment data from your ERP or order system</td></tr>
+            <tr><th scope="row">Delivery</th><td>Courier, delivery status and returns from your shipping tools</td></tr>
+            <tr><th scope="row">Finance</th><td>Revenue, costs and margin from your accounts tool</td></tr>
+            <tr><th scope="row">Retention tools</th><td>Your email and WhatsApp tools</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Which operations, delivery and finance sources connect on day one is agreed in the Blueprint.</p>
+      <div class="stack read" style="margin-top:24px">
+        <p><strong>Insights at a lower token cost.</strong> Agents query metrics that are already defined and stored, instead of reading raw reports from each platform on every question. That means fewer tokens per answer and fewer chances to misread a number. If you already run AI on your data, we can cut your existing AI token costs by up to 40%.</p>
+        <p><strong>What agents can do on each channel.</strong> Where a platform allows changes through its API, the agent can make them with your approval. Where it does not, such as quick-commerce ad consoles, the agent flags the issue, diagnoses it and recommends the change, and your team applies it in the console. Exact access per channel is agreed in the Blueprint.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="d2c-agents">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">80+ agents, working together as one team</p>
+        <h2>One team of agents, not 80 separate tools.</h2>
+        <p>We have built more than 80 agents for D2C. They share one D2C context layer, so they work like a single team: the pricing agent knows what the listing agent changed, the ad agent knows which listings and prices are live, and the finance agent sees what operations shipped. Agents hand work to each other, so your people stop being the glue between tools. That is where the efficiency comes from.</p>
+        <p><strong>What this does for your business:</strong> operations costs down by 28%.</p>
+      </div>
+      <h3>A sample of what the team covers (not the full list)</h3>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>Marketplace</h3><p>Listing audits and fixes, price and MRP parity, content gaps.</p></div>
+        <div class="card"><h3>Advertising</h3><p>Ad creation, creative scoring, spend checks.</p></div>
+        <div class="card"><h3>Retention</h3><p>Repeat-purchase and win-back journeys in your email and WhatsApp tools.</p></div>
+        <div class="card"><h3>Operations and delivery</h3><p>Order and fulfilment tracking, delivery delays and returns.</p></div>
+        <div class="card"><h3>Finance</h3><p>Margin by product and channel, and a daily brief of what changed and why.</p></div>
+      </div>
+      <p class="callout">Book the 2-hour Growth Audit and we will show you which agents pay for themselves first.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Growth services and custom automation builds</p>
+        <h2>Growth services when you need hands, and any automation you want built.</h2>
+        <p>Some brands want the system and run it themselves. Others want a partner who runs growth on it. Because the system already knows your business, new automations are quick to add: tell us the workflow and we build it on the same context.</p>
+      </div>
+      <ul class="ticks">
+        <li><strong>D2C growth services.</strong> Marketplace and quick-commerce growth, run by our team on your dashboard and agents. See <a href="#growth-marketing">Growth Marketing</a> and <a href="#seo">SEO, AEO and GEO</a>.</li>
+        <li><strong>AI transformation for D2C.</strong> We audit where your team's time and spend go, then build the agents and automations that take that work off them.</li>
+        <li><strong>Custom automation builds.</strong> Daily reports, alerts, approvals, catalogue updates, WhatsApp and email journeys, or a new agent for something not listed above.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Why a context layer</p>
+        <h2>Cheaper to run, easier to trust.</h2>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Agents on raw platform data</th><th>Agents on our context layer</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Token cost</th><td>Each question re-reads long reports and exports</td><td>Agents query metrics and context that are already defined and stored, with token costs up to 40% lower</td></tr>
+            <tr><th scope="row">Reliability</th><td>Each agent interprets numbers its own way</td><td>One set of definitions and rules, shared by all agents</td></tr>
+            <tr><th scope="row">Control</th><td>Actions happen wherever the agent happens to run</td><td>Detect, diagnose, recommend, then act with your approval</td></tr>
+            <tr><th scope="row">Time to start</th><td>Context built before the first agent works, usually a month or more</td><td>Context layer already built; we map your channels onto it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">How we compare</p>
+        <h2>Automating a D2C brand: what changes when the context is already built.</h2>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp wide">
+          <thead><tr><th></th><th>Claude, used directly</th><th>n8n and Zapier-style tools</th><th>Off-the-shelf agent apps</th><th>Digital Theory for D2C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Your data (channels, operations, delivery, finance)</th><td>You export and paste, or connect each source yourself</td><td>You build a connector for each platform and tool</td><td>Each app sees one channel or one function</td><td>All connected in one D2C context layer, already built</td></tr>
+            <tr><th scope="row">Marketplaces and quick commerce</th><td>You build every integration</td><td>Custom work per platform, and some offer no API</td><td>Usually one channel per app</td><td>Amazon, Flipkart, Myntra, Meesho, Blinkit, Zepto, Instamart, plus Meta, Google and Shopify</td></tr>
+            <tr><th scope="row">Agents</th><td>One at a time, as separate chats</td><td>Workflows you assemble yourself</td><td>Separate apps that do not talk to each other</td><td>80+ agents working together as one team</td></tr>
+            <tr><th scope="row">No CRM, no problem</th><td>Works, but starts blank</td><td>Needs a data model built first</td><td>Often assumes a CRM or a single channel</td><td>Built for brands that run on marketplaces, ads, email and WhatsApp</td></tr>
+            <tr><th scope="row">Running cost</th><td>Tokens, with context re-sent each time</td><td>Platform fee, engineering time and tokens</td><td>A fee per app, which adds up</td><td>Up to 40% lower AI token costs, and operations costs down by 28%</td></tr>
+            <tr><th scope="row">Pricing model</th><td>Usage-based</td><td>Subscription plus build time</td><td>Subscription per app or seat</td><td>Outcome contract: locked baseline, floor, cap, clawback</td></tr>
+            <tr><th scope="row">Your next automation</th><td>Start from scratch</td><td>Build another workflow</td><td>Buy another app</td><td>Tell us the workflow. We build it on the same context</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:44px">How an engagement runs</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Audit (2 hours)</b><span>We map your channels, data and team, and agree where to start.</span></li>
+        <li><b>Blueprint (5 days)</b><span>We design the dashboard and agents, and list what each connects to.</span></li>
+        <li><b>Deploy (30 days)</b><span>The first agents and the dashboard go live, with checks you can run yourself.</span></li>
+        <li><b>Compound (ongoing)</b><span>We add agents and automations on the same context, so each one costs less than the last.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>D2C questions we hear first.</h2></div>
+      <details open><summary>We don't have a CRM. Is that a problem?</summary><p>No. Most D2C brands do not have one. We connect the tools you already use: marketplaces, quick commerce, ad accounts, your email and WhatsApp tools, and your operations, delivery and finance data. The D2C context layer sits across all of them.</p></details>
+      <details><summary>Do we have to build or train anything?</summary><p>No. The D2C context is already built. We connect your data to it and build the agents. Your team can read and change the definitions and rules without us.</p></details>
+      <details><summary>Which channels can you connect?</summary><p>Amazon, Flipkart, Myntra, Meesho, Blinkit, Zepto, Instamart, Meta, Google and Shopify, with more on request.</p></details>
+      <details><summary>Can the agents change prices or ads by themselves?</summary><p>Only with your approval. Where a platform has no API for changes, such as some quick-commerce ad consoles, the agent recommends the change and your team applies it.</p></details>
+      <details><summary>How do you keep token costs down?</summary><p>Agents use pre-defined metrics and stored context, not raw reports, so each answer needs fewer tokens. If you already run AI on your data, we can cut your existing token costs by up to 40%.</p></details>
+      <details><summary>Can you build an automation or agent that is not listed here?</summary><p>Yes. If you can describe the workflow, we can scope it in the audit and build it.</p></details>
+      <details><summary>Do you only build systems, or run growth too?</summary><p>Both. You can run the system yourself, or have our team run D2C growth on it.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Two hours will tell you more than a quarter of pilots.</h2>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ B2B ============ -->
+<div class="page" id="p-b2b" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / <a href="#revenue-services">Revenue Services</a> / B2B</p>
+      <p class="eyebrow">Revenue Services for B2B</p>
+      <h1>AI CRM and AI agents for B2B revenue teams, built on your own context layer</h1>
+      <p class="sub">Digital Theory is the AI transformation partner for B2B revenue teams. We build your in-house AI CRM on a context layer that joins your CRM, marketing and finance data. Then we run AI agents on top of it: account research, lead scoring, outreach drafting, pipeline clean-up and AI search. Your reps spend their time on buyers, not on tabs and data entry. If you already run AI on your data, we can cut your token costs by up to 40%.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+        <a class="btn ghost" href="#b2b-agents">See the agents</a>
+      </div>
+      <ul class="proof">
+        <li>Works with Salesforce, Salesforce Marketing Cloud, Odoo and SAP Business One</li>
+        <li>Powered by Meerkats AI, our own context layer</li>
+        <li>Cut your existing AI token costs by up to 40%</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <h2>Your CRM says one thing. Your marketing tool says another.</h2>
+        <p>In most B2B companies the same account lives in four places: the CRM, the marketing tool, the ERP and a rep's spreadsheet. "Qualified lead" means something different in each. Reps lose hours a week on research and updates, and the forecast is only as good as whoever last touched the record.</p>
+      </div>
+      <h3>An in-house AI CRM on a context layer</h3>
+      <ul class="ticks" style="margin-top:16px">
+        <li><strong>One account view</strong> across your CRM, marketing automation and ERP, with one definition of a qualified lead, an open deal and a customer.</li>
+        <li><strong>Works with what you run.</strong> Salesforce, Salesforce Marketing Cloud, Odoo and SAP Business One as they are, or a new AI CRM built for you.</li>
+        <li><strong>Buying-group context.</strong> Who is involved, what they have seen, and what the last conversation said, ready before the rep opens the account.</li>
+        <li><strong>Agents read the same context,</strong> so the scoring agent, the research agent and the outreach agent never disagree about an account.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="b2b-agents">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">AI agents for B2B revenue teams</p>
+        <h2>Agents that take the research and admin off your reps.</h2>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Agent</th><th>What it does</th><th>Works with</th><th>How it acts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Account research agent</th><td>Builds an account brief from your CRM history and public information</td><td>Salesforce, Odoo, SAP Business One</td><td>Drafts the brief for the rep</td></tr>
+            <tr><th scope="row">Lead scoring agent</th><td>Scores leads against your own win and loss history and explains why</td><td>CRM, Salesforce Marketing Cloud</td><td>Recommends a score; writes it back with approval</td></tr>
+            <tr><th scope="row">Outreach drafting agent</th><td>Drafts personalised emails and LinkedIn messages from account context</td><td>CRM, email</td><td>The rep approves every message before it goes</td></tr>
+            <tr><th scope="row">Pipeline hygiene agent</th><td>Flags stale deals, missing fields and stage mismatches</td><td>CRM, ERP</td><td>Proposes the updates for approval</td></tr>
+            <tr><th scope="row">AI search (GEO) agent</th><td>Tracks how your company appears in AI answers and finds the content gaps</td><td>Your site and content</td><td>Drafts content for your review</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:40px">Growth services for B2B</h3>
+      <p class="lead read">When you want hands as well as systems, our team runs demand generation, account-based marketing, content and AI search on your agents and dashboard. If you can describe a workflow, we can build it as a custom automation.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">How we compare</p>
+        <h2>Automating B2B sales and revenue operations: the CRM and the context come ready.</h2>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp wide">
+          <thead><tr><th></th><th>Claude, used directly</th><th>n8n and Zapier-style tools</th><th>Off-the-shelf agent apps</th><th>Digital Theory for B2B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Your pipeline and accounts</th><td>You paste in lists and notes each time</td><td>You wire CRM fields into each workflow</td><td>Each app holds its own copy of your leads</td><td>An AI CRM built on the context layer, or connected to Salesforce, SFMC, Odoo or SAP B1</td></tr>
+            <tr><th scope="row">Account research and lead scoring</th><td>One-off prompts, no memory of past deals</td><td>Rules you write and maintain</td><td>A separate tool for each task</td><td>Agents that already know your accounts, deals and scoring rules</td></tr>
+            <tr><th scope="row">Outreach</th><td>Drafts you copy and send</td><td>Sends what you set up, with no judgment</td><td>A separate outreach app</td><td>Drafts for each rep to approve, in your voice</td></tr>
+            <tr><th scope="row">Pipeline hygiene</th><td>Manual</td><td>A workflow per rule</td><td>Another app</td><td>An agent that keeps stages, owners and follow-ups current</td></tr>
+            <tr><th scope="row">Running cost</th><td>Tokens, with context re-sent each time</td><td>Platform fee, engineering time and tokens</td><td>A fee per seat or per app</td><td>Up to 40% lower AI token costs</td></tr>
+            <tr><th scope="row">Pricing model</th><td>Usage-based</td><td>Subscription plus build time</td><td>Subscription per seat</td><td>Outcome contract: locked baseline, floor, cap, clawback</td></tr>
+            <tr><th scope="row">Your next automation</th><td>Start from scratch</td><td>Build another workflow</td><td>Buy another app</td><td>Runs on the same context</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:44px">How an engagement runs</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Audit (2 hours)</b><span>We map your pipeline, systems and data, and agree where to start.</span></li>
+        <li><b>Blueprint (5 days)</b><span>We design the CRM, the agents and the connections, with an owner for each.</span></li>
+        <li><b>Deploy (30 days)</b><span>First agents go live inside your CRM and ERP, with checks you can run yourself.</span></li>
+        <li><b>Compound (ongoing)</b><span>We add agents on the same context, so each one costs less than the last.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>B2B questions we hear first.</h2></div>
+      <details open><summary>Do we have to replace Salesforce or our current CRM?</summary><p>No. We can build the AI layer on top of your CRM, or build you a new in-house AI CRM if you want to move. We decide that in the Blueprint.</p></details>
+      <details><summary>Will the agents send emails to our prospects on their own?</summary><p>No. Outreach is drafted for your reps and goes out only when a person approves it.</p></details>
+      <details><summary>How is a context layer different from a CRM?</summary><p>A CRM stores records. A context layer joins your CRM, marketing, finance and ERP data and keeps one agreed meaning for each term, so every agent works from the same facts.</p></details>
+      <details><summary>What is AI search (GEO) and why does it matter for B2B?</summary><p>Buyers now ask AI tools to shortlist vendors. GEO is the work of making your company clear, accurate and quotable in those answers.</p></details>
+      <details><summary>How much does it cost?</summary><p>The audit is the entry point, and later fees are tied to a locked baseline with a floor, a cap and a clawback.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Two hours will tell you more than a quarter of pilots.</h2>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ B2C ============ -->
+<div class="page" id="p-b2c" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / <a href="#revenue-services">Revenue Services</a> / B2C</p>
+      <p class="eyebrow">Revenue Services for B2C</p>
+      <h1>AI CRM and AI agents for B2C businesses, built on your own context layer</h1>
+      <p class="sub">Digital Theory is the AI transformation partner for B2C businesses: consumer apps, edtech, services and multi-branch retail. We build your in-house AI CRM on a context layer that joins your app, payments, WhatsApp, email and branch data. Then we run AI agents on top of it: lifecycle journeys, win-back, channel scoring, creative scoring and support. You see who is about to leave, who is ready to buy again, and what to say to each. If you already run AI on your data, we can cut your token costs by up to 40%.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+        <a class="btn ghost" href="#b2c-agents">See the agents</a>
+      </div>
+      <ul class="proof">
+        <li>Works with your app, payments, WhatsApp, email and ad accounts</li>
+        <li>Powered by Meerkats AI, our own context layer</li>
+        <li>Cut your existing AI token costs by up to 40%</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <h2>You acquire customers in one tool and lose them in another.</h2>
+        <p>A consumer business signs up thousands of customers and then sends everyone the same message. The app, payments, WhatsApp and ad data sit in different tools, so no one can say who has gone quiet, which channel brings customers who stay, or which branch is losing margin.</p>
+      </div>
+      <h3>An in-house AI CRM on a context layer</h3>
+      <ul class="ticks" style="margin-top:16px">
+        <li><strong>One customer view</strong> across your app, payments, WhatsApp, email and branches, with one definition of active, lapsed and repeat.</li>
+        <li><strong>Segments that update themselves,</strong> from RFM and cohort rules you can read, not a black box.</li>
+        <li><strong>Lifecycle journeys</strong> for onboarding, repeat purchase and win-back, across WhatsApp, email and push.</li>
+        <li><strong>Agents read the same context,</strong> so the lifecycle agent, the channel agent and the support agent agree about each customer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="b2c-agents">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">AI agents for B2C businesses</p>
+        <h2>Agents that keep customers coming back.</h2>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Agent</th><th>What it does</th><th>Works with</th><th>How it acts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lifecycle agent</th><td>Runs onboarding, repeat-purchase and win-back journeys on the right channel</td><td>WhatsApp, email, push</td><td>Drafts journeys and messages for approval</td></tr>
+            <tr><th scope="row">Segmentation agent</th><td>Builds RFM and cohort segments and flags customers who have gone quiet</td><td>App, payments, CRM</td><td>Recommends segments and who to reach</td></tr>
+            <tr><th scope="row">Channel scoring agent</th><td>Scores acquisition channels by customers who stay, not by clicks</td><td>Meta, Google, your app data</td><td>Advisory: ranks channels and says why</td></tr>
+            <tr><th scope="row">Creative scoring agent</th><td>Scores ad creatives against your own past results and flags fatigue</td><td>Meta, Google</td><td>Advisory: ranks creatives and says why</td></tr>
+            <tr><th scope="row">Support agent</th><td>Answers common questions from your own policies and hands the rest to a person</td><td>WhatsApp, email, help desk</td><td>Replies within rules you set; escalates the rest</td></tr>
+            <tr><th scope="row">Branch performance agent</th><td>Compares branches on sales and margin and flags the outliers (for multi-branch retail and services)</td><td>POS, ERP</td><td>Advisory: reports and recommends</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:40px">Growth services for B2C</h3>
+      <p class="lead read">We can also run growth for you: performance marketing, lifecycle and retention, and international expansion for apps and edtech, on your dashboard and agents. If you can describe a workflow, we can build it as a custom automation.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">How we compare</p>
+        <h2>Automating a lead-driven B2C business: from first enquiry to repeat customer.</h2>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp wide">
+          <thead><tr><th></th><th>Claude, used directly</th><th>n8n and Zapier-style tools</th><th>Off-the-shelf agent apps</th><th>Digital Theory for B2C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Your leads and customers</th><td>You paste in exports</td><td>You build the sync between forms, ads and CRM</td><td>Each app sees one slice of the journey</td><td>An AI CRM on the context layer, with leads, branches, ads and support in one view</td></tr>
+            <tr><th scope="row">Lifecycle and segmentation</th><td>One-off analysis</td><td>Rule-based flows you maintain</td><td>A separate tool for email, another for WhatsApp</td><td>Agents that segment and follow up from the same customer record</td></tr>
+            <tr><th scope="row">Channel and creative scoring</th><td>Manual</td><td>Custom build</td><td>Separate analytics app</td><td>Scored in the same place as your leads</td></tr>
+            <tr><th scope="row">Support and branch performance</th><td>Not connected</td><td>Custom build per location</td><td>Separate apps</td><td>Support and branch agents on the same context</td></tr>
+            <tr><th scope="row">Running cost</th><td>Tokens, with context re-sent each time</td><td>Platform fee, engineering time and tokens</td><td>A fee per app</td><td>Up to 40% lower AI token costs</td></tr>
+            <tr><th scope="row">Pricing model</th><td>Usage-based</td><td>Subscription plus build time</td><td>Subscription per seat or app</td><td>Outcome contract: locked baseline, floor, cap, clawback</td></tr>
+            <tr><th scope="row">Your next automation</th><td>Start from scratch</td><td>Build another workflow</td><td>Buy another app</td><td>Runs on the same context</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:44px">How an engagement runs</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Audit (2 hours)</b><span>We map your customer journey, channels and data, and agree where to start.</span></li>
+        <li><b>Blueprint (5 days)</b><span>We design the CRM, the agents and the connections, with an owner for each.</span></li>
+        <li><b>Deploy (30 days)</b><span>First agents go live, with checks you can run yourself.</span></li>
+        <li><b>Compound (ongoing)</b><span>We add agents on the same context, so each one costs less than the last.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>B2C questions we hear first.</h2></div>
+      <details open><summary>What is the difference between D2C and B2C on your site?</summary><p>D2C pages are for brands that sell a product direct to consumers, including on marketplaces and quick commerce. B2C pages are for consumer businesses that sell a service or subscription, or run many branches: apps, edtech, clinics, retail chains.</p></details>
+      <details><summary>Can the AI message our customers on its own?</summary><p>Only inside rules you set. Journeys and messages are drafted for your approval, and the support agent answers only from your policies and hands the rest to your team.</p></details>
+      <details><summary>How do you decide who has gone quiet?</summary><p>With RFM and cohort rules that you can read and change, so the team can see why a customer was picked.</p></details>
+      <details><summary>Does this work for businesses with many branches?</summary><p>Yes. The branch performance agent compares branches on sales and margin from your POS and ERP data.</p></details>
+      <details><summary>How much does it cost?</summary><p>The audit is the entry point, and later fees are tied to a locked baseline with a floor, a cap and a clawback.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Two hours will tell you more than a quarter of pilots.</h2>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ GROWTH MARKETING ============ -->
+<div class="page" id="p-growth-marketing" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / Services / Growth Marketing</p>
+      <p class="eyebrow">Growth Marketing</p>
+      <h1>Growth marketing for D2C, B2B and B2C brands</h1>
+      <p class="sub">Digital Theory runs growth marketing for D2C, B2B and B2C brands. Our team plans, launches and improves campaigns across marketplaces, quick commerce, search, social and lifecycle channels, working from one view of your sales, spend, listings and customers. We lock a baseline with you in the first two hours, report against it every week, and charge on the growth we create.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+        <a class="btn ghost" href="#gm-run">See what we run</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="gm-run">
+    <div class="frame">
+      <div class="sec-head"><h2>What we run for you</h2></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Area</th><th>What we run</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Performance marketing</th><td>Paid search, social and marketplace ads</td><td>Google, Meta, Amazon Ads, Flipkart Ads</td></tr>
+            <tr><th scope="row">Marketplace and quick-commerce growth</th><td>Listings, pricing and ads</td><td>Amazon, Flipkart, Myntra, Meesho, Blinkit, Zepto, Instamart</td></tr>
+            <tr><th scope="row">Lifecycle and retention</th><td>Onboarding, repeat-purchase and win-back journeys</td><td>Email, WhatsApp, app push</td></tr>
+            <tr><th scope="row">B2B demand generation</th><td>Account-based campaigns, content and outbound</td><td>LinkedIn, email, search</td></tr>
+            <tr><th scope="row">Creative and testing</th><td>Concepts, variants and results review against your own history</td><td>Meta, Google, marketplaces</td></tr>
+            <tr><th scope="row">Reporting</th><td>A daily brief and a weekly review of what changed and why</td><td>One dashboard</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">On platforms with no way to make changes through an API, such as quick-commerce ad consoles, our team makes the change in the console for you.</p>
+      <p class="note"><strong>Looking for search?</strong> SEO, AEO and GEO are a separate service: see <a href="#seo">SEO, AEO and GEO</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame">
+      <div class="sec-head"><h2>One team, one view of your numbers.</h2></div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th>Without one view</th><th>With one view</th></tr></thead>
+          <tbody>
+            <tr><td>Each platform reports in its own terms</td><td>One set of definitions across every channel</td></tr>
+            <tr><td>Spend is decided in separate tools</td><td>Marketplace, ads and lifecycle are seen together</td></tr>
+            <tr><td>Each campaign starts from scratch</td><td>We start from what has worked for your brand</td></tr>
+            <tr><td>Reports take days to stitch together</td><td>A daily brief shows what changed and why</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:36px">How it differs by segment</h3>
+      <ul class="ticks" style="margin-top:14px">
+        <li><strong>D2C:</strong> your channels, operations, delivery and finance data come together in one view. Your email and WhatsApp tools stay as they are.</li>
+        <li><strong>B2B and B2C:</strong> your CRM is at the centre, and lead and customer data flow into the same view.</li>
+      </ul>
+      <h3 style="margin-top:36px">How an engagement runs</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Audit (2 hours)</b><span>We map your channels, data and goals, and agree where to start.</span></li>
+        <li><b>Plan (5 days)</b><span>We set the plan, the baseline and the targets.</span></li>
+        <li><b>Launch (30 days)</b><span>Campaigns and the dashboard go live, with the baseline locked.</span></li>
+        <li><b>Improve (ongoing)</b><span>We review weekly and keep tuning.</span></li>
+      </ol>
+      <p class="callout">How we charge: on an outcome contract with a locked baseline, a floor, a cap and a clawback.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>Growth marketing questions.</h2></div>
+      <details open><summary>What is the difference between growth marketing and performance marketing?</summary><p>Performance marketing buys traffic on paid channels. Growth marketing covers the whole loop: acquisition, conversion, retention and repeat purchase, so spend is judged against growth and not just clicks.</p></details>
+      <details><summary>Do you run the campaigns, or set up the system?</summary><p>Both. Our team can run growth for you, or we can set up the reporting and your team runs it.</p></details>
+      <details><summary>Which channels do you cover?</summary><p>Google, Meta, Amazon, Flipkart, Myntra, Meesho, Blinkit, Zepto, Instamart, Shopify, email, WhatsApp and app push, and LinkedIn for B2B.</p></details>
+      <details><summary>Will you change our ads without asking?</summary><p>No. Every change is agreed with you first.</p></details>
+      <details><summary>Can we work alongside our in-house team?</summary><p>Yes. Many clients keep strategy in-house and use us for execution and reporting.</p></details>
+      <details><summary>How do you charge?</summary><p>On an outcome contract with a locked baseline, a floor, a cap and a clawback.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Two hours will tell you more than a quarter of pilots.</h2>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SEO / AEO / GEO ============ -->
+<div class="page" id="p-seo" hidden>
+  <section class="hero">
+    <div class="frame">
+      <p class="crumbs"><a href="#home">Home</a> / Services / SEO, AEO and GEO</p>
+      <p class="eyebrow">SEO, AEO and GEO</p>
+      <h1>SEO, AEO and GEO services: be found on Google and quoted in answers</h1>
+      <p class="sub">Your buyers search on Google, and they also ask ChatGPT, Gemini and Perplexity. Digital Theory covers both. We run SEO so you rank, AEO so you own the direct answer, and GEO so you are named and cited when a buyer asks for a recommendation. Our team builds on your real product facts, claims and customer proof, so every page is accurate, consistent and worth quoting.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit, including an answer-visibility check</a>
+        <a class="btn ghost" href="#seo-how">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head"><h2>Three jobs, one plan</h2></div>
+      <div class="tablewrap">
+        <table class="cmp wide">
+          <thead><tr><th></th><th>SEO</th><th>AEO</th><th>GEO</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full name</th><td>Search engine optimisation</td><td>Answer engine optimisation</td><td>Generative engine optimisation</td></tr>
+            <tr><th scope="row">Where you show up</th><td>Google and Bing results</td><td>Featured snippets, People Also Ask, answer boxes, voice answers</td><td>Answers from ChatGPT, Gemini, Perplexity and Claude</td></tr>
+            <tr><th scope="row">The goal</th><td>Rank for the terms buyers search</td><td>Be the short, direct answer</td><td>Be named and cited as the recommendation</td></tr>
+            <tr><th scope="row">What we do</th><td>Technical fixes, content clusters, on-page work, links</td><td>Question-led pages, clear answers, FAQ and schema markup</td><td>Clear facts about your brand, quotable sources, mentions on trusted sites, tracking of the answers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="seo-how">
+    <div class="frame">
+      <div class="sec-head"><h2>Fix the foundation, answer the question, earn the mention.</h2></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Workstream</th><th>What we do</th><th>What you get</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Technical SEO</th><td>Crawl, speed, indexing, internal links, and a sitemap with real update dates</td><td>A fix list, and the fixes shipped</td></tr>
+            <tr><th scope="row">Content clusters</th><td>A keyword and question map tied to your offers</td><td>Pages and briefs, in your voice</td></tr>
+            <tr><th scope="row">On-page and schema</th><td>Titles, headings, alt text, and Service, FAQ and Organization schema</td><td>Updated pages</td></tr>
+            <tr><th scope="row">AEO answers</th><td>Question-led sections with a short, direct answer first</td><td>FAQ and answer blocks</td></tr>
+            <tr><th scope="row">GEO and brand facts</th><td>Clear, consistent facts about you on your site and trusted sources, and pages worth quoting</td><td>A brand-facts checklist and a mentions plan</td></tr>
+            <tr><th scope="row">Answer tracking</th><td>A fixed set of buyer questions checked each month across ChatGPT, Gemini and Perplexity</td><td>A monthly report: are you named, and cited</td></tr>
+            <tr><th scope="row">Marketplace SEO (D2C)</th><td>Search-optimised titles, bullets and content for Amazon and Flipkart listings</td><td>Listing updates for your approval</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:36px">By segment</h3>
+      <ul class="ticks" style="margin-top:14px">
+        <li><strong>D2C:</strong> category content, and marketplace SEO on your listings.</li>
+        <li><strong>B2B:</strong> GEO for vendor shortlists, comparison pages and proof pages that answer engines can quote.</li>
+        <li><strong>B2C:</strong> question content for apps and services, and branch pages for multi-location businesses.</li>
+      </ul>
+      <p class="callout">How we measure: rankings, snippets owned, answer citation share and qualified traffic, tracked against a baseline we lock in the audit.</p>
+      <h3 style="margin-top:36px">How it runs</h3>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Audit (2 hours)</b><span>Including a check of how ChatGPT, Gemini and Perplexity describe you today.</span></li>
+        <li><b>Plan (5 days)</b><span>The keyword and question map, the fix list and the content plan.</span></li>
+        <li><b>Launch (30 days)</b><span>Technical fixes, schema and the first pages go live.</span></li>
+        <li><b>Improve (ongoing)</b><span>New content, tracking and refreshes on a monthly cycle.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="frame">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>SEO, AEO and GEO questions.</h2></div>
+      <details open><summary>What is the difference between SEO, AEO and GEO?</summary><p>SEO gets you ranked in search results. AEO gets you the short, direct answer on the results page. GEO gets you named and cited when someone asks ChatGPT, Gemini or Perplexity for a recommendation.</p></details>
+      <details><summary>Can you guarantee we will appear in ChatGPT answers?</summary><p>No one can. These tools choose their own sources. We improve your odds by making your facts clear and consistent, publishing pages worth quoting, earning mentions on trusted sites, and tracking the answers every month.</p></details>
+      <details><summary>How long does it take?</summary><p>Technical fixes and schema show up in weeks. Ranking and citation gains build over months. We agree milestones in the plan.</p></details>
+      <details><summary>Do you do SEO for Amazon and Flipkart listings?</summary><p>Yes. For D2C brands, marketplace SEO is part of the work, and you approve every change.</p></details>
+      <details><summary>Who writes the content?</summary><p>Our writers, from interviews with your team and your own product facts. You review every page before it goes live.</p></details>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="frame">
+      <h2>Be the answer, on Google and in ChatGPT.</h2>
+      <a class="btn" href="https://digitaltheory.co.in/audit">Book the 2-hour Growth Audit, including an answer-visibility check</a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="frame">
+    <span>Digital Theory. AI transformation partner for mid-market companies. Powered by Meerkats AI.</span>
+    <span><a href="https://digitaltheory.co.in/pricing">Pricing</a> &middot; <a href="https://digitaltheory.co.in/case-studies">Case studies</a> &middot; <a href="https://digitaltheory.co.in/blog">Blog</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ids=["home","revenue-services","d2c","b2b","b2c","growth-marketing","seo"];
+  var titles={
+    "home":"AI Transformation Partner for Mid-Market | Digital Theory",
+    "revenue-services":"AI Revenue Services for D2C, B2B and B2C | Digital Theory",
+    "d2c":"AI Transformation Partner for D2C Brands | Digital Theory",
+    "b2b":"AI CRM & AI Agents for B2B Revenue Teams | Digital Theory",
+    "b2c":"AI CRM & AI Agents for B2C Brands and Apps | Digital Theory",
+    "growth-marketing":"Growth Marketing Services: D2C, B2B, B2C | Digital Theory",
+    "seo":"SEO, AEO & GEO Services | Digital Theory"
+  };
+  var anchors=["home-pricing","home-compare","hub-choose","d2c-agents","b2b-agents","b2c-agents","gm-run","seo-how"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    var anchor=null;
+    if(anchors.indexOf(h)>-1){
+      anchor=h;
+      h={"home-pricing":"home","home-compare":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","seo-how":"seo"}[anchor];
+    }
+    if(ids.indexOf(h)<0){h="home";}
+    ids.forEach(function(id){
+      var el=document.getElementById("p-"+id);
+      if(el){el.hidden=(id!==h);}
+    });
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("data-nav")===h){a.setAttribute("aria-current","page");}else{a.removeAttribute("aria-current");}
+    });
+    try{document.title=titles[h];}catch(e){}
+    if(anchor){
+      var t=document.getElementById(anchor);
+      if(t){t.scrollIntoView();}
+    }else{window.scrollTo(0,0);}
+  }
+  window.addEventListener("hashchange",show);
+  show();
+})();
+</script>
+</body>
+</html>
