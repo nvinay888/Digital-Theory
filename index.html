@@ -203,6 +203,68 @@ footer a{color:var(--muted)}
 .big p{color:var(--muted)}
 .big .btn{margin-top:18px}
 .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+
+/* ===== responsive: desktop + mobile ===== */
+.burger{display:none}
+.stickycta{display:none}
+@media (min-width:1100px){
+  .hero{padding:88px 0 64px}
+  .hero h1{font-size:clamp(2.8rem,4.4vw,4rem)}
+  section{padding:72px 0}
+}
+@media (max-width:800px){
+  .top .frame{flex-wrap:wrap;gap:8px 12px}
+  .brand{margin-right:auto}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:transparent;border:2px solid var(--ink);border-radius:8px;cursor:pointer;order:3}
+  .burger i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+  .top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .top.open .burger i:nth-child(2){opacity:0}
+  .top.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .top .btn.small{order:2}
+  nav{display:none;order:4;flex:0 0 100%;flex-direction:column;gap:2px;padding:8px 0 12px;border-top:1px solid var(--line);max-height:calc(100vh - 80px);overflow-y:auto}
+  .top.open nav{display:flex}
+  nav a{display:block;padding:12px 10px;font-size:1rem}
+  .has-sub{display:block}
+  .has-sub>a.parent{font-weight:700}
+  .sub{display:block;position:static;border:0;box-shadow:none;background:transparent;padding:0 0 4px 14px;min-width:0}
+  .sub a{white-space:normal;font-weight:500}
+  .has-sub:hover .sub{display:block}
+}
+@media (max-width:700px){
+  .frame{padding-left:18px;padding-right:18px}
+  h1{font-size:clamp(1.9rem,8vw,2.4rem);line-height:1.1}
+  h2{font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.2}
+  .hero h1,.bookbg h1{max-width:none}
+  .cta-row .btn{flex:1 1 100%;text-align:center}
+  .btn{padding:14px 20px}
+  .grid,.two{grid-template-columns:1fr}
+  .proof li{font-size:.82rem}
+  /* tables become stacked cards */
+  .tablewrap{overflow:visible;border:0;background:transparent}
+  table,tbody,tr,th,td{display:block;width:100%;min-width:0}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  tbody th{width:100%;font-size:1rem;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 14px}
+  td{border-bottom:1px solid var(--line);padding:10px 14px}
+  td:last-child{border-bottom:0}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--link);margin-bottom:3px}
+  .cmp td:last-child,.cmp th:last-child{border-left:0;background:var(--wash)}
+  .cmp td:last-child::before{color:var(--ink)}
+  .cmp.wide,table{min-width:0}
+  /* form + dialog */
+  .bookbg{padding:36px 0 48px}
+  .formcard{padding:20px;box-shadow:5px 5px 0 var(--accent)}
+  .field input,.field select{font-size:16px;min-height:48px}
+  .modal .box{padding:24px}
+  .note,.callout{font-size:.96rem}
+  /* sticky bottom CTA */
+  .stickycta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+  .stickycta .btn{display:block;text-align:center;width:100%}
+  body.on-book .stickycta{display:none}
+  body{padding-bottom:72px}
+  body.on-book{padding-bottom:0}
+}
+@media (hover:none){.has-sub:hover .sub{display:block}}
 </style>
 </head>
 <body>
@@ -210,7 +272,8 @@ footer a{color:var(--muted)}
 <header class="top">
   <div class="frame">
     <a class="brand" href="#home">Digital<span>Theory</span></a>
-    <nav aria-label="Main">
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i><i></i><i></i></button>
+    <nav aria-label="Main" id="mainnav">
       <a href="#home" data-nav="home">Home</a>
       <div class="has-sub" data-group="rev">
         <a class="parent" href="#revenue-services" data-nav="revenue-services" aria-haspopup="true">Revenue Services</a>
@@ -367,6 +430,32 @@ footer a{color:var(--muted)}
         <a href="#growth-marketing"><b>Growth Marketing</b><span>Paid, marketplace, quick-commerce and lifecycle growth, run by our team.</span></a>
         <a href="#seo"><b>SEO, AEO and GEO</b><span>Be found on Google and quoted in answers.</span></a>
       </div>
+    </div>
+  </section>
+
+  <section id="home-build">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Build it yourself or start with us</p>
+        <h2>Building your own AI brain takes quarters. Ours is already built.</h2>
+        <p>Your tech team can build an AI layer from scratch, or build agents directly on Claude or Codex. Both work, and both take time, tokens and upkeep before the first agent is dependable. Here is how the routes differ.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Your tech team builds the AI brain from scratch</th><th>Building agents on Claude or Codex</th><th>Digital Theory</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Infrastructure</th><td>You design and build the data layer, agent framework and integrations</td><td>You build the plumbing around the model</td><td>Infrastructure already built. You do not build it</td></tr>
+            <tr><th scope="row">Context</th><td>Models must be trained and tuned on the right business context, which takes time</td><td>Context is re-supplied in prompts, run after run</td><td>A context layer for your industry, ready on day one</td></tr>
+            <tr><th scope="row">Time to dependable agents</th><td>Quarters of engineering</td><td>Weeks of iteration per agent</td><td>Audit in 2 hours, first agents live in 30 days</td></tr>
+            <tr><th scope="row">Token usage</th><td>High while you experiment and tune</td><td>Burns tokens on long prompts and retries</td><td>Pre-built agents, up to 40% lower token usage</td></tr>
+            <tr><th scope="row">Reliability</th><td>Depends on how well your team tests it</td><td>Output can vary from run to run</td><td>Agents share one set of definitions and act within approvals</td></tr>
+            <tr><th scope="row">Where your data lives</th><td>Wherever you put it, and you secure it</td><td>Spread across tools and prompts</td><td>A data warehouse built for you, so agents run smoothly and safely</td></tr>
+            <tr><th scope="row">Security and governance</th><td>Your team designs access, audit and approval controls</td><td>Left to each project</td><td>Security and governance built in: access control, approvals and audit trails</td></tr>
+            <tr><th scope="row">KPI monitoring</th><td>You build your own tracking</td><td>Rarely in place</td><td>KPIs monitored continuously against your locked baseline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Your tech team stays in control. They spend their time on your product instead of on AI plumbing.</p>
     </div>
   </section>
 
@@ -564,7 +653,8 @@ footer a{color:var(--muted)}
         <div class="card"><h3>Advertising</h3><p>Ad creation, creative scoring, spend checks.</p></div>
         <div class="card"><h3>Retention</h3><p>Repeat-purchase and win-back journeys in your email and WhatsApp tools.</p></div>
         <div class="card"><h3>Operations and delivery</h3><p>Order and fulfilment tracking, delivery delays and returns.</p></div>
-        <div class="card"><h3>Finance</h3><p>Margin by product and channel, and a daily brief of what changed and why.</p></div>
+        <div class="card"><h3>Customer support</h3><p>Answers order-status, return, refund and product questions on WhatsApp, email and chat from your own policies, and hands the rest to a person.</p></div>
+        <div class="card"><h3>Finance</h3><p>Margin by product and channel, settlement and payout reconciliation across marketplaces, and a daily brief of what changed and why.</p></div>
       </div>
       <p class="callout">Book the Audit and we will show you which agents pay for themselves first.</p>
     </div>
@@ -706,6 +796,8 @@ footer a{color:var(--muted)}
             <tr><th scope="row">Lead scoring agent</th><td>Scores leads against your own win and loss history and explains why</td><td>CRM, Salesforce Marketing Cloud</td><td>Recommends a score; writes it back with approval</td></tr>
             <tr><th scope="row">Outreach drafting agent</th><td>Drafts personalised emails and LinkedIn messages from account context</td><td>CRM, email</td><td>The rep approves every message before it goes</td></tr>
             <tr><th scope="row">Pipeline hygiene agent</th><td>Flags stale deals, missing fields and stage mismatches</td><td>CRM, ERP</td><td>Proposes the updates for approval</td></tr>
+            <tr><th scope="row">Customer support agent</th><td>Answers customer and partner questions from your contracts, product docs and past tickets, and routes the rest to the right person</td><td>Help desk, email, WhatsApp, CRM</td><td>Replies within rules you set; escalates the rest</td></tr>
+            <tr><th scope="row">Finance agent</th><td>Matches invoices to orders, chases overdue payments, and flags margin and billing mismatches by account</td><td>ERP, accounting, CRM</td><td>Drafts reminders and entries for approval</td></tr>
             <tr><th scope="row">AI search (GEO) agent</th><td>Tracks how your company appears in AI answers and finds the content gaps</td><td>Your site and content</td><td>Drafts content for your review</td></tr>
           </tbody>
         </table>
@@ -814,7 +906,8 @@ footer a{color:var(--muted)}
             <tr><th scope="row">Segmentation agent</th><td>Builds RFM and cohort segments and flags customers who have gone quiet</td><td>App, payments, CRM</td><td>Recommends segments and who to reach</td></tr>
             <tr><th scope="row">Channel scoring agent</th><td>Scores acquisition channels by customers who stay, not by clicks</td><td>Meta, Google, your app data</td><td>Advisory: ranks channels and says why</td></tr>
             <tr><th scope="row">Creative scoring agent</th><td>Scores ad creatives against your own past results and flags fatigue</td><td>Meta, Google</td><td>Advisory: ranks creatives and says why</td></tr>
-            <tr><th scope="row">Support agent</th><td>Answers common questions from your own policies and hands the rest to a person</td><td>WhatsApp, email, help desk</td><td>Replies within rules you set; escalates the rest</td></tr>
+            <tr><th scope="row">Customer support agent</th><td>Answers common questions from your own policies and past tickets, 24x7, and hands the rest to a person</td><td>WhatsApp, email, help desk</td><td>Replies within rules you set; escalates the rest</td></tr>
+            <tr><th scope="row">Finance agent</th><td>Reconciles payments, refunds and settlements, tracks margin by plan, product or branch, and flags leakage</td><td>Payment gateway, ERP, accounting</td><td>Advisory: reports and drafts entries for approval</td></tr>
             <tr><th scope="row">Branch performance agent</th><td>Compares branches on sales and margin and flags the outliers (for multi-branch retail and services)</td><td>POS, ERP</td><td>Advisory: reports and recommends</td></tr>
           </tbody>
         </table>
@@ -1266,6 +1359,7 @@ footer a{color:var(--muted)}
 </footer>
 
 
+<div class="stickycta"><a class="btn" href="#book-audit">Book the Audit</a></div>
 <div class="modal" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanks-title" aria-hidden="true">
   <div class="box">
     <h2 id="thanks-title">Thank you</h2>
@@ -1293,7 +1387,7 @@ footer a{color:var(--muted)}
     "strategy":"Strategy & Intelligence Consulting | Digital Theory",
     "book-audit":"Book the Audit | Digital Theory"
   };
-  var anchorMap={"home-pricing":"home","home-compare":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","seo-how":"seo","industries-pick":"industries","strategy-scope":"strategy"};
+  var anchorMap={"home-pricing":"home","home-compare":"home","home-build":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","seo-how":"seo","industries-pick":"industries","strategy-scope":"strategy"};
 
   function show(){
     var h=(location.hash||"").replace("#","");var anchor=null;
@@ -1313,6 +1407,22 @@ footer a{color:var(--muted)}
   }
   window.addEventListener("hashchange",show);
   show();
+
+
+  /* table labels for stacked mobile cards */
+  document.querySelectorAll("table").forEach(function(t){
+    var heads=[].map.call(t.querySelectorAll("thead th"),function(h){return h.textContent.trim();});
+    t.querySelectorAll("tbody tr").forEach(function(r){
+      [].forEach.call(r.children,function(c,i){if(c.tagName==="TD"&&heads[i]){c.setAttribute("data-label",heads[i]);}});
+    });
+  });
+  /* mobile menu */
+  var topbar=document.querySelector("header.top"),burger=document.getElementById("burger");
+  function setMenu(o){topbar.classList.toggle("open",o);burger.setAttribute("aria-expanded",o?"true":"false");}
+  burger.addEventListener("click",function(){setMenu(!topbar.classList.contains("open"));});
+  document.getElementById("mainnav").addEventListener("click",function(e){if(e.target.closest("a")){setMenu(false);}});
+  window.addEventListener("hashchange",function(){setMenu(false);document.body.classList.toggle("on-book",location.hash==="#book-audit");});
+  document.body.classList.toggle("on-book",location.hash==="#book-audit");
 
   /* Book the Audit form */
   var form=document.getElementById("audit-form");
