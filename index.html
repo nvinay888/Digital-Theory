@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Theory Website</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEaWdpdGFsIFRoZW9yeSBEVCBtYXJrIj48dGl0bGU+RGlnaXRhbCBUaGVvcnkgRFQgbWFyazwvdGl0bGU+PGc+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIgZmlsbD0iIzBDMkIxNSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02IDApIj48cGF0aCBkPSJNMjYgMzJINDZBMjQgMjggMCAwIDEgNDYgODhIMjZaIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz4KICA8cG9seWdvbiBwb2ludHM9Ijc2LDI2IDExNCwyNiAxMDgsMzggNzYsMzgiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSI4OCIgeT0iMzgiIHdpZHRoPSIxMiIgaGVpZ2h0PSI1NiIgZmlsbD0iIzIxQkY2MSIvPjwvZz48L2c+PC9zdmc+">
 <meta name="theme-color" content="#0c2b15">
 <meta name="description" content="Mid-market AI transformation partner. AI agents built into your ERP, CRM and warehouse. Audited in 2 hours, live in 30 days, priced on outcomes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -572,13 +573,20 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
   .mdots i.on{background:var(--pulse);width:20px;border-radius:99px}
   .mhint{text-align:center;font-size:.82rem;color:var(--muted);margin:6px 0 0}
 }
+
+.brand{display:inline-flex;align-items:center;gap:0}
+.brand .logo{width:34px;height:34px;flex:none;margin-right:10px}
+.brand span{margin-left:5px!important}
+@media (max-width:700px){.brand .logo{width:30px;height:30px}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="frame">
-    <a class="brand" href="#home">Digital<span>Theory</span></a>
+    <a class="brand" href="#home" aria-label="Digital Theory home"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g><rect x="0" y="0" width="120" height="120" rx="28" fill="#0C2B15"/><g transform="translate(-6 0)"><path d="M26 32H46A24 28 0 0 1 46 88H26Z" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="miter"/>
+  <polygon points="76,26 114,26 108,38 76,38" fill="#FFFFFF"/>
+  <rect x="88" y="38" width="12" height="56" fill="#21BF61"/></g></g></svg><b style="font-weight:inherit">Digital</b><span>Theory</span></a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i><i></i><i></i></button>
     <nav aria-label="Main" id="mainnav">
       <a href="#home" data-nav="home">Home</a>
