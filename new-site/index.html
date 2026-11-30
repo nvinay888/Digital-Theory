@@ -1730,6 +1730,16 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
                 <option>1,001 to 2,000</option>
                 <option>More than 2,000</option>
               </select><span class="err" id="e-size"></span></div>
+            <div class="field"><label for="f-service">Service you are interested in</label>
+              <select id="f-service" name="service">
+                <option value="Not sure">Not sure yet</option>
+                <option>AI Transformation</option>
+                <option>Growth Marketing</option>
+                <option>D2C</option>
+                <option>B2B</option>
+                <option>B2C</option>
+                <option>Strategy &amp; Intelligence</option>
+              </select></div>
             <button class="btn" type="submit">Submit</button>
             <p class="fine">We use these details only to arrange your discovery call.</p>
           </form>
@@ -1761,7 +1771,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
 (function(){
   /* Set this to your form handler URL (for example a Formspree, Zapier or your own API endpoint) to receive submissions.
      Leave it empty and the form only shows the thank-you dialog and stores nothing. */
-  var FORM_ENDPOINT="";
+  var FORM_ENDPOINT=""; // paste the Google Apps Script web app URL here (see digital-theory-leads-apps-script.gs)
 
   var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","book-audit"];
   var groups={rev:["revenue-services","growth-marketing"],ind:["industries","d2c","b2b","b2c"]};
@@ -1894,15 +1904,26 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     form.reset();
     var first=document.getElementById("f-name");if(first){first.focus();}
   }
+  var srcPage="direct";
+  var svcMap={"revenue-services":"AI Transformation","growth-marketing":"Growth Marketing","d2c":"D2C","b2b":"B2B","b2c":"B2C","strategy":"Strategy & Intelligence"};
+  function prefill(from){
+    from=(from||"").replace(/^#/,"");
+    if(!from||from==="book-audit"){return;}
+    srcPage=from;
+    form.service.value=svcMap[from]||"Not sure";
+  }
+  window.addEventListener("hashchange",function(ev){
+    if(location.hash==="#book-audit"){prefill((ev.oldURL||"").split("#")[1]||"");}
+  });
   form.addEventListener("submit",function(e){
     e.preventDefault();
     if(!validate()){return;}
     var data={
       name:form.name.value.trim(),email:form.email.value.trim(),company:form.company.value.trim(),
-      industry:form.industry.value,employeeSize:form.size.value,source:"book-the-audit"
+      industry:form.industry.value,employeeSize:form.size.value,service:form.service.value,sourcePage:srcPage,source:"book-the-audit"
     };
     if(FORM_ENDPOINT){
-      fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      fetch(FORM_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
         .catch(function(){})
         .then(openModal);
     }else{openModal();}
