@@ -1,4 +1,436 @@
 {
  "trailingSlash": true,
- "cleanUrls": false
+ "cleanUrls": false,
+ "redirects": [
+  {
+   "source": "/revenue-services",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/revenue-services/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/implementation",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/implementation/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/engineering",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/engineering/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/ai-automations",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/ai-automations/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/app-development",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/app-development/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/web-development",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/web-development/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/odoo-implementation",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/odoo-implementation/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/sap-b1-implementation",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/sap-b1-implementation/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/sfmc-implementation",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/services/sfmc-implementation/",
+   "destination": "/ai-transformation/",
+   "permanent": true
+  },
+  {
+   "source": "/strategy",
+   "destination": "/management-consulting-services/",
+   "permanent": true
+  },
+  {
+   "source": "/strategy/",
+   "destination": "/management-consulting-services/",
+   "permanent": true
+  },
+  {
+   "source": "/services/business-consulting",
+   "destination": "/management-consulting-services/",
+   "permanent": true
+  },
+  {
+   "source": "/services/business-consulting/",
+   "destination": "/management-consulting-services/",
+   "permanent": true
+  },
+  {
+   "source": "/services/performance-marketing",
+   "destination": "/growth-marketing-agency/",
+   "permanent": true
+  },
+  {
+   "source": "/services/performance-marketing/",
+   "destination": "/growth-marketing-agency/",
+   "permanent": true
+  },
+  {
+   "source": "/services/seo",
+   "destination": "/growth-marketing-agency/",
+   "permanent": true
+  },
+  {
+   "source": "/services/seo/",
+   "destination": "/growth-marketing-agency/",
+   "permanent": true
+  },
+  {
+   "source": "/services/social-media-marketing",
+   "destination": "/growth-marketing-agency/",
+   "permanent": true
+  },
+  {
+   "source": "/services/social-media-marketing/",
+   "destination": "/growth-marketing-agency/",
+   "permanent": true
+  },
+  {
+   "source": "/services/crm-retention",
+   "destination": "/blog/ai-crm/",
+   "permanent": true
+  },
+  {
+   "source": "/services/crm-retention/",
+   "destination": "/blog/ai-crm/",
+   "permanent": true
+  },
+  {
+   "source": "/audit",
+   "destination": "/book-the-audit/",
+   "permanent": true
+  },
+  {
+   "source": "/audit/",
+   "destination": "/book-the-audit/",
+   "permanent": true
+  },
+  {
+   "source": "/pricing",
+   "destination": "/#home-pricing",
+   "permanent": true
+  },
+  {
+   "source": "/pricing/",
+   "destination": "/#home-pricing",
+   "permanent": true
+  },
+  {
+   "source": "/labs",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/labs/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/60-40-marketplace-d2c-budget",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/60-40-marketplace-d2c-budget/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/abm-without-noise",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/abm-without-noise/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/brand-measurement-performance-cadence",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/brand-measurement-performance-cadence/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/channel-scoring-consumer-apps",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/channel-scoring-consumer-apps/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/edtech-international-expansion",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/edtech-international-expansion/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/geo-b2b-llm-discovery",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/geo-b2b-llm-discovery/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/march-2026-core-update-d2c",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/march-2026-core-update-d2c/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/martech-stack-triage",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/martech-stack-triage/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/multi-branch-retail-margin",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/multi-branch-retail-margin/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/quadcore-campaign-framework",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/quadcore-campaign-framework/",
+   "destination": "/blog/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/agentic-ai-growth-team-workflow",
+   "destination": "/blog/ai-growth-marketing/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/agentic-ai-growth-team-workflow/",
+   "destination": "/blog/ai-growth-marketing/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/rfm-cohort-retention-guide",
+   "destination": "/blog/crm-consulting-companies/",
+   "permanent": true
+  },
+  {
+   "source": "/blog/rfm-cohort-retention-guide/",
+   "destination": "/blog/crm-consulting-companies/",
+   "permanent": true
+  },
+  {
+   "source": "/brand",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/brand/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/company",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/company/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/our-work",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/our-work/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/careers",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/careers/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/celio",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/celio/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/codingal",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/codingal/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/laundrokart",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/laundrokart/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/nutriglow",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/nutriglow/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/pocket52",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/pocket52/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/thulasi",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/case-studies/thulasi/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/services/branding",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/services/branding/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/services/personal-branding",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/services/personal-branding/",
+   "destination": "/",
+   "permanent": true
+  }
+ ]
 }

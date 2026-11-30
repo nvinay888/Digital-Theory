@@ -11,7 +11,12 @@
 <meta property="og:title" content="Management Consulting Services | Digital Theory">
 <meta property="og:description" content="Management consulting services that pair expert partners with AI contextual models for market research, transformation, growth strategy and M&amp;A.">
 <meta property="og:url" content="https://digitaltheory.co.in/management-consulting-services/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://digitaltheory.co.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Digital Theory: AI agency for mid-market companies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitaltheory.co.in/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Management Consulting Services", "description": "Management consulting services that pair expert partners with AI contextual models for market research, transformation, growth strategy and M&A.", "url": "https://digitaltheory.co.in/management-consulting-services/", "provider": {"@id": "https://digitaltheory.co.in/#org"}, "areaServed": "IN"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitaltheory.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Management Consulting Services", "item": "https://digitaltheory.co.in/management-consulting-services/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is this different from a traditional strategy consultancy?", "acceptedAnswer": {"@type": "Answer", "text": "You get expert partners as you would anywhere, but they work on top of an AI contextual layer built for your industry and fed with your own data. That means less time gathering facts and more time on judgment."}}, {"@type": "Question", "name": "Do we have to share our data?", "acceptedAnswer": {"@type": "Answer", "text": "The tool is most useful when it can read your sales, customer and channel data. We agree exactly what is connected, and by whom it can be seen, before we start."}}, {"@type": "Question", "name": "Can the same team build what the strategy recommends?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Strategy hands off straight to our Revenue Services and Implementation teams, who build the agents and systems on the same context layer."}}, {"@type": "Question", "name": "How is it priced?", "acceptedAnswer": {"@type": "Answer", "text": "Scope and price are agreed after the audit."}}]}]}</script>
 <meta name="theme-color" content="#0c2b15">
 <meta name="description" content="Management consulting services that pair expert partners with AI contextual models for market research, transformation, growth strategy and M&amp;A.">
@@ -599,7 +604,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     <nav aria-label="Main" id="mainnav">
       <a href="/" data-nav="home">Home</a>
       <div class="has-sub" data-group="rev">
-        <a class="parent" href="/ai-transformation/" data-nav="revenue-services" aria-haspopup="true">Revenue Services</a>
+        <a class="parent" href="/ai-transformation/" data-nav="revenue-services" aria-haspopup="true">Services</a>
         <div class="sub">
           <a href="/ai-transformation/" data-nav="revenue-services">AI Transformation</a>
           <a href="/growth-marketing-agency/" data-nav="growth-marketing">Growth Marketing</a>
@@ -736,7 +741,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
 <footer>
   <div class="frame">
     <span>Digital Theory. AI transformation partner for mid-market companies. Powered by Meerkats AI.</span>
-    <span><a href="/#home-pricing">Pricing</a> &middot; <a href="/blog/">Blog</a></span>
+    <span><a href="/#home-pricing">Pricing</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></span>
   </div>
 </footer>
 
@@ -756,9 +761,10 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
      Leave it empty and the form only shows the thank-you dialog and stores nothing. */
   var FORM_ENDPOINT=""; // paste the Google Apps Script web app URL here (see digital-theory-leads-apps-script.gs)
 
-  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","book-audit"];
+  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","privacy","terms","contact","book-audit"];
   var groups={rev:["revenue-services","growth-marketing"],ind:["industries","d2c","b2b","b2c"]};
   var titles={
+    "privacy":"Privacy Policy | Digital Theory","terms":"Terms of Use | Digital Theory","contact":"Contact Us | Digital Theory",
     "home":"AI Agency for Mid-Market Companies | Digital Theory",
     "revenue-services":"AI Consulting Services for Revenue Teams | Digital Theory",
     "industries":"AI Transformation by Industry | Digital Theory",

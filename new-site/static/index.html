@@ -11,7 +11,12 @@
 <meta property="og:title" content="AI Agency for Mid-Market Companies | Digital Theory">
 <meta property="og:description" content="Digital Theory is an AI agency for mid-market companies. We build AI agents into your ERP, CRM and warehouse on a context layer that is already built.">
 <meta property="og:url" content="https://digitaltheory.co.in/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://digitaltheory.co.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Digital Theory: AI agency for mid-market companies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://digitaltheory.co.in/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://digitaltheory.co.in/#org", "name": "Digital Theory", "url": "https://digitaltheory.co.in/", "logo": "https://digitaltheory.co.in/logo.svg"}, {"@type": "WebSite", "name": "Digital Theory", "url": "https://digitaltheory.co.in/", "publisher": {"@id": "https://digitaltheory.co.in/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't we just use ChatGPT or Copilot?", "acceptedAnswer": {"@type": "Answer", "text": "They are good for thinking and drafting. They can't read your ERP, remember your business, or show what they earned. We build agents that sit inside your systems and report against a baseline."}}, {"@type": "Question", "name": "We don't have an AI team. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "No, that is who we work for. We design, build and run the agents. You keep the blueprint, the evals and the code, so you can take it in-house later."}}, {"@type": "Question", "name": "Do we have to replace our ERP or CRM?", "acceptedAnswer": {"@type": "Answer", "text": "No. We work with SAP Business One, Odoo, Salesforce and Salesforce Marketing Cloud as they are. If the data is a mess, we clean it as part of the Blueprint."}}, {"@type": "Question", "name": "What is a context graph, and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "It is one connected map of your customers, products, channels, rules and current numbers. Agents without it guess. Agents with it act on how your business actually works. Building one usually takes a month or more, and we have already built the layer, so you skip that step."}}, {"@type": "Question", "name": "How fast will we see something live?", "acceptedAnswer": {"@type": "Answer", "text": "The audit takes 2 hours, the Blueprint 5 days, and the first agents go live in 30 days."}}, {"@type": "Question", "name": "What does it cost, and what if it doesn't work?", "acceptedAnswer": {"@type": "Answer", "text": "The audit is the entry point. After that, fees are tied to a locked baseline, with a floor, a cap and a clawback."}}, {"@type": "Question", "name": "Is our data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Agents run only with the access you grant."}}, {"@type": "Question", "name": "What do we keep if we stop working with you?", "acceptedAnswer": {"@type": "Answer", "text": "The blueprint, the eval suite, and the agents' code and configuration."}}]}]}</script>
 <meta name="theme-color" content="#0c2b15">
 <meta name="description" content="Digital Theory is an AI agency for mid-market companies. We build AI agents into your ERP, CRM and warehouse on a context layer that is already built.">
@@ -599,7 +604,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     <nav aria-label="Main" id="mainnav">
       <a href="/" data-nav="home" aria-current="page">Home</a>
       <div class="has-sub" data-group="rev">
-        <a class="parent" href="/ai-transformation/" data-nav="revenue-services" aria-haspopup="true">Revenue Services</a>
+        <a class="parent" href="/ai-transformation/" data-nav="revenue-services" aria-haspopup="true">Services</a>
         <div class="sub">
           <a href="/ai-transformation/" data-nav="revenue-services">AI Transformation</a>
           <a href="/growth-marketing-agency/" data-nav="growth-marketing">Growth Marketing</a>
@@ -710,7 +715,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     <div class="frame">
       <div class="sec-head">
         <p class="eyebrow">How we compare</p>
-        <h2>AI development services compared: four ways to automate your business, and only one starts with your business already understood.</h2>
+        <h2>AI development services compared: four ways to automate your business</h2>
         <p>You can prompt Claude directly, wire workflows in n8n, chain apps with a tool like Zapier, or buy ready-made agent apps. Each works. Each leaves you to supply the context, the upkeep and the bill. Digital Theory starts with the context built and prices on the result.</p>
       </div>
       <div class="tablewrap">
@@ -792,7 +797,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
         <div class="card"><h3>Floor and cap.</h3><p>A minimum fee covers our cost to run. A cap stops the bill growing past what the result is worth.</p></div>
         <div class="card"><h3>Clawback.</h3><p>If the agreed number does not move, part of our fee comes back.</p></div>
       </div>
-      <p class="note">A typical agency bills for hours and reports on activity. We bill on verified value and show our workings. <a href="https://digitaltheory.co.in/pricing">See all five tiers</a>.</p>
+      <p class="note">A typical agency bills for hours and reports on activity. We bill on verified value and show our workings. <a href="#home-pricing">See how we charge</a>.</p>
     </div>
   </section>
 
@@ -845,7 +850,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
 <footer>
   <div class="frame">
     <span>Digital Theory. AI transformation partner for mid-market companies. Powered by Meerkats AI.</span>
-    <span><a href="#home-pricing">Pricing</a> &middot; <a href="/blog/">Blog</a></span>
+    <span><a href="#home-pricing">Pricing</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></span>
   </div>
 </footer>
 
@@ -865,9 +870,10 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
      Leave it empty and the form only shows the thank-you dialog and stores nothing. */
   var FORM_ENDPOINT=""; // paste the Google Apps Script web app URL here (see digital-theory-leads-apps-script.gs)
 
-  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","book-audit"];
+  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","privacy","terms","contact","book-audit"];
   var groups={rev:["revenue-services","growth-marketing"],ind:["industries","d2c","b2b","b2c"]};
   var titles={
+    "privacy":"Privacy Policy | Digital Theory","terms":"Terms of Use | Digital Theory","contact":"Contact Us | Digital Theory",
     "home":"AI Agency for Mid-Market Companies | Digital Theory",
     "revenue-services":"AI Consulting Services for Revenue Teams | Digital Theory",
     "industries":"AI Transformation by Industry | Digital Theory",
