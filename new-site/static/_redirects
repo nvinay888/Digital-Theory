@@ -16,6 +16,10 @@
 /services/sap-b1-implementation/ /ai-transformation/ 301
 /services/sfmc-implementation /ai-transformation/ 301
 /services/sfmc-implementation/ /ai-transformation/ 301
+/industries/d2c /industries/ 301
+/industries/d2c/ /industries/ 301
+/industries/b2c /industries/ 301
+/industries/b2c/ /industries/ 301
 /strategy /management-consulting-services/ 301
 /strategy/ /management-consulting-services/ 301
 /services/business-consulting /management-consulting-services/ 301

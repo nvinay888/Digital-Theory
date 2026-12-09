@@ -394,7 +394,7 @@ footer a{color:#d4d8d1}
 
 @media (max-width:1000px){.hero.home .heroGrid{grid-template-columns:1fr}.stripGrid{grid-template-columns:repeat(2,1fr)}.stripGrid div:nth-child(3){border-left:0;padding-left:0}.stripGrid div{border-top:1px solid rgba(255,255,255,.14)}.stripGrid div:nth-child(-n+2){border-top:0}}
 @media (max-width:700px){.hero{padding:44px 0 36px}.brief{box-shadow:6px 6px 0 var(--accent),var(--shadow)}.stripGrid div{padding:20px 14px}.quote{padding:22px}.close{padding:56px 0}.tablewrap{border:0;box-shadow:none;background:transparent}tbody tr{border:2px solid var(--ink)!important;border-radius:14px}.cmp td:last-child,.cmp th:last-child{border-left:0}.cmp thead th:last-child,.cmp td:last-child{width:100%}}
-@media (min-width:900px){#d2c-agents .grid,#b2c-agents .grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){#ai-crm .grid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.brief li{animation:none;opacity:1}.live{animation:none}.card,.big,.btn,.seglinks a{transition:none}}
 
 /* ===== BCG-inspired colour coding =====
@@ -591,6 +591,48 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
 .brand .logo{width:34px;height:34px;flex:none;margin-right:10px}
 .brand span{margin-left:5px!important}
 @media (max-width:700px){.brand .logo{width:30px;height:30px}}
+
+.figsec{padding:8px 0 44px}.vis{margin:0}.vis svg{width:100%;height:auto;display:block;border:2px solid #0c2b15;border-radius:18px;background:#eaf8ef}.vis svg text{font-family:Manrope,system-ui,sans-serif}.vis figcaption{font-size:.88rem;color:#4b6b55;margin-top:10px;max-width:70ch}
+
+/* mobile polish */
+html{-webkit-text-size-adjust:100%}a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (max-width:700px){
+  .top .btn.small{display:none}
+  .top .frame{flex-wrap:wrap;gap:0 12px;padding-top:8px;padding-bottom:8px}
+  .brand{min-height:44px}
+  .hero{padding:24px 0 20px}
+  .hero h1{font-size:clamp(1.85rem,8.2vw,2.3rem);line-height:1.1}
+  .hero .sub{font-size:1.02rem}
+  .crumbs{margin-bottom:10px}
+  .cta-row{flex-direction:column;align-items:stretch}.cta-row .btn{text-align:center;justify-content:center}
+  details summary{padding-top:14px;padding-bottom:14px}
+  footer{padding-bottom:92px}
+  .figsec{padding:4px 0 28px}
+  .vis{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .vis::-webkit-scrollbar{display:none}
+  .vis svg{width:620px;max-width:none}
+  .vis figcaption{position:sticky;left:0;width:calc(100vw - 32px)}
+  .stripGrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:380px){.hero h1{font-size:1.75rem}}
+
+/* premium interactive figures */
+.vis svg{width:100%;height:auto;display:block;border:1px solid #d5e0d8;border-radius:20px;background:linear-gradient(160deg,#fbf8f1,#eef5ef);box-shadow:0 18px 40px -22px rgba(11,42,26,.35)}
+.vis svg .sh{filter:drop-shadow(0 6px 10px rgba(11,42,26,.08))}
+.vis .hot{cursor:pointer;outline:none}
+.vis .hot .hit{transition:stroke .2s,stroke-width .2s,filter .2s}
+.vis .hot,.vis .hot *{transition:transform .2s}
+.vis .hot{transform-box:fill-box;transform-origin:center}
+.vis .hot:hover,.vis .hot:focus-visible,.vis .hot.on{transform:translateY(-2px)}
+.vis .hot:hover .hit,.vis .hot:focus-visible .hit,.vis .hot.on .hit{stroke:#B8975A;stroke-width:2.2;filter:drop-shadow(0 8px 12px rgba(11,42,26,.22))}
+.vis .hot:focus-visible .hit{stroke:#0F3D24;stroke-width:2.6}
+.vis .vdetail{margin-top:12px;padding:12px 16px;border:1px solid #d5e0d8;border-left:4px solid #B8975A;border-radius:14px;background:#fff;min-height:68px;display:flex;flex-direction:column;gap:2px;box-sizing:border-box}
+.vis .vdetail b{font-size:.95rem;color:#0F3D24}
+.vis .vdetail span{font-size:.88rem;color:#3d5a49;line-height:1.45}
+.vis .vdetail.pulse{animation:vpulse .35s ease}
+@keyframes vpulse{from{background:#eef5ef}to{background:#fff}}
+@media(prefers-reduced-motion:reduce){.vis .hot,.vis .hot *{transition:none}.vis .vdetail.pulse{animation:none}}
+@media(max-width:700px){.vis svg{width:620px;max-width:none}.vis .vdetail{position:sticky;left:0;width:calc(100vw - 64px)}}
 </style>
 </head>
 <body>
@@ -604,18 +646,22 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     <nav aria-label="Main" id="mainnav">
       <a href="/" data-nav="home">Home</a>
       <div class="has-sub" data-group="rev">
-        <a class="parent" href="/ai-transformation/" data-nav="revenue-services" aria-haspopup="true">Services</a>
+        <a class="parent" href="/ai-transformation/" data-nav="ai-transformation" aria-haspopup="true">Services</a>
         <div class="sub">
-          <a href="/ai-transformation/" data-nav="revenue-services">AI Transformation</a>
+          <a href="/ai-transformation/" data-nav="ai-transformation">AI Transformation</a>
+          <a href="/ai-crm/" data-nav="ai-crm">AI CRM</a>
           <a href="/growth-marketing-agency/" data-nav="growth-marketing">Growth Marketing</a>
         </div>
       </div>
       <div class="has-sub" data-group="ind">
         <a class="parent" href="/industries/" data-nav="industries" aria-haspopup="true">Industries</a>
         <div class="sub">
-          <a href="/industries/d2c/" data-nav="d2c">D2C</a>
+          <a href="/industries/real-estate/" data-nav="real-estate">Real Estate</a>
+          <a href="/industries/education/" data-nav="education">Education &amp; Edtech</a>
+          <a href="/industries/saas/" data-nav="saas">SaaS</a>
+          <a href="/industries/hospitals-clinics/" data-nav="hospitals-clinics">Hospitals &amp; Clinics</a>
+          <a href="/industries/pharma/" data-nav="pharma">Pharma</a>
           <a href="/industries/b2b/" data-nav="b2b">B2B</a>
-          <a href="/industries/b2c/" data-nav="b2c">B2C</a>
         </div>
       </div>
       <a href="/management-consulting-services/" data-nav="strategy">Strategy &amp; Intelligence</a>
@@ -635,6 +681,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
       <p class="sub">A good ecommerce business consultant fixes the data and the channel basics first. Here is what to ask before you sign.</p>
     </div>
   </section>
+<section class="figsec"><div class="frame"><figure class="vis"><svg viewBox="0 0 760 464" role="group" aria-labelledby="fig-blog-ecommerce-consulting-firms-t fig-blog-ecommerce-consulting-firms-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-blog-ecommerce-consulting-firms-t">Ecommerce consulting firms: what to fix first</title><desc id="fig-blog-ecommerce-consulting-firms-d">Six areas an ecommerce business consultant reviews: pricing, listings, ads, fulfilment, finance and support.</desc><g class="hot" tabindex="0" role="button" aria-label="Pricing: Margin parity." data-k="Pricing" data-v="Margin parity."><rect class="hit" x="40" y="48" width="215" height="145" rx="20" fill="#1B7F4F" stroke="#1B7F4F" stroke-width="1"/><circle cx="80" cy="92" r="20" fill="#B8975A" stroke="#fff" stroke-width="2"/><text x="60" y="152" font-size="15" font-weight="800" fill="#fff" text-anchor="start">Pricing</text><text x="60" y="172" font-size="11.5" font-weight="600" fill="#DCEBE1" text-anchor="start">Margin parity</text></g><g class="hot" tabindex="0" role="button" aria-label="Listings: Catalogue quality." data-k="Listings" data-v="Catalogue quality."><rect class="hit" x="275" y="48" width="215" height="145" rx="20" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><circle cx="315" cy="92" r="20" fill="#DCEBE1" stroke="#fff" stroke-width="2"/><text x="295" y="152" font-size="15" font-weight="800" fill="#0C3320" text-anchor="start">Listings</text><text x="295" y="172" font-size="11.5" font-weight="600" fill="#587061" text-anchor="start">Catalogue quality</text></g><g class="hot" tabindex="0" role="button" aria-label="Ads: Spend efficiency." data-k="Ads" data-v="Spend efficiency."><rect class="hit" x="510" y="48" width="215" height="145" rx="20" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><circle cx="550" cy="92" r="20" fill="#DCEBE1" stroke="#fff" stroke-width="2"/><text x="530" y="152" font-size="15" font-weight="800" fill="#0C3320" text-anchor="start">Ads</text><text x="530" y="172" font-size="11.5" font-weight="600" fill="#587061" text-anchor="start">Spend efficiency</text></g><g class="hot" tabindex="0" role="button" aria-label="Fulfilment: Delivery speed." data-k="Fulfilment" data-v="Delivery speed."><rect class="hit" x="40" y="213" width="215" height="145" rx="20" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><circle cx="80" cy="257" r="20" fill="#DCEBE1" stroke="#fff" stroke-width="2"/><text x="60" y="317" font-size="15" font-weight="800" fill="#0C3320" text-anchor="start">Fulfilment</text><text x="60" y="337" font-size="11.5" font-weight="600" fill="#587061" text-anchor="start">Delivery speed</text></g><g class="hot" tabindex="0" role="button" aria-label="Finance: Channel margin." data-k="Finance" data-v="Channel margin."><rect class="hit" x="275" y="213" width="215" height="145" rx="20" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><circle cx="315" cy="257" r="20" fill="#DCEBE1" stroke="#fff" stroke-width="2"/><text x="295" y="317" font-size="15" font-weight="800" fill="#0C3320" text-anchor="start">Finance</text><text x="295" y="337" font-size="11.5" font-weight="600" fill="#587061" text-anchor="start">Channel margin</text></g><g class="hot" tabindex="0" role="button" aria-label="Support: Order status." data-k="Support" data-v="Order status."><rect class="hit" x="510" y="213" width="215" height="145" rx="20" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><circle cx="550" cy="257" r="20" fill="#DCEBE1" stroke="#fff" stroke-width="2"/><text x="530" y="317" font-size="15" font-weight="800" fill="#0C3320" text-anchor="start">Support</text><text x="530" y="337" font-size="11.5" font-weight="600" fill="#587061" text-anchor="start">Order status</text></g><text x="30" y="400" font-size="12" font-weight="800" fill="#587061" text-anchor="start">Connects to your tools</text><rect x="600" y="378" width="130" height="26" rx="13" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="665.0" y="396" font-size="12" font-weight="700" fill="#0C3320" text-anchor="middle">or custom built</text><g class="hot" tabindex="0" role="button" aria-label="Integration: CRM: HubSpot, Zoho, Salesforce, Odoo and other CRMs. Agents read and write to the CRM you already use." data-k="Integration: CRM" data-v="HubSpot, Zoho, Salesforce, Odoo and other CRMs. Agents read and write to the CRM you already use."><rect class="hit" x="30" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="96" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">CRM</text><text x="96" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">HubSpot, Zoho, Odoo</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Email and chat: Gmail, Outlook, Slack, Teams and WhatsApp. Agents work where your team already talks." data-k="Integration: Email and chat" data-v="Gmail, Outlook, Slack, Teams and WhatsApp. Agents work where your team already talks."><rect class="hit" x="172" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="238" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Email and chat</text><text x="238" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Gmail, Slack, Teams</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Outreach and ads: Apollo.io, Instantly, HeyReach, Google Ads and Meta Ads, so qualified leads reach the right channel and results flow back." data-k="Integration: Outreach and ads" data-v="Apollo.io, Instantly, HeyReach, Google Ads and Meta Ads, so qualified leads reach the right channel and results flow back."><rect class="hit" x="314" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Outreach and ads</text><text x="380" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Apollo, Instantly, Meta</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Finance and ERP: Tally for finance, SAP and Oracle for ERP, so billing, invoices and payments sit on the customer record." data-k="Integration: Finance and ERP" data-v="Tally for finance, SAP and Oracle for ERP, so billing, invoices and payments sit on the customer record."><rect class="hit" x="456" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="522" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Finance and ERP</text><text x="522" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Tally, SAP, Oracle</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Custom built: If your tool is not here, we build the connection in the Blueprint. Your data stays where it is." data-k="Integration: Custom built" data-v="If your tool is not here, we build the connection in the Blueprint. Your data stays where it is."><rect class="hit" x="598" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="664" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Custom built</text><text x="664" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">We build the connector</text></g></svg><div class="vdetail" aria-live="polite" data-default="Hover or tap any element to see what it does."><b>Explore</b><span>Hover or tap any element to see what it does.</span></div><figcaption>Ecommerce consulting firms: what an ecommerce business consultant should fix first.</figcaption></figure></div></section>
   <section>
     <div class="frame"><article class="post">
       <p>Most D2C founders who hire from the many ecommerce consulting firms on offer want one of two things: more sales from the channels they already sell on, or a way to stop running the business from ten dashboards. A good ecommerce business consultant helps with both, and the order matters. Adding AI to a business whose numbers do not agree with each other only automates the disagreement.</p>
@@ -648,7 +695,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
       <h2>Where ecommerce consulting firms differ</h2>
       <p>Some firms hand you a report and leave. Others stay and do the work. Ask how much of the advice they carry out themselves, which channels they know first-hand, and who owns the data afterwards. Also ask how they charge. A fee that depends only on hours rewards slow work, so look for pricing that moves with the growth they help create.</p>
       <h2>Why AI comes after the data is joined</h2>
-      <p>AI agents for pricing, listings, ads and finance work well when they read one connected picture of the business. Without it, each agent works from a partial view and they contradict each other. That is why we build a single context layer first, then add agents one at a time. If you are a D2C brand, our <a href="/industries/d2c/">D2C page</a> shows how that works across channels, operations, delivery and finance. Our note on the <a href="/blog/ai-context-layer/">AI context layer</a> explains the idea in plain terms.</p>
+      <p>AI agents for pricing, listings, ads and finance work well when they read one connected picture of the business. Without it, each agent works from a partial view and they contradict each other. That is why we build a single context layer first, then add agents one at a time. If you are a D2C brand, our <a href="/industries/">D2C page</a> shows how that works across channels, operations, delivery and finance. Our note on the <a href="/blog/ai-context-layer/">AI context layer</a> explains the idea in plain terms.</p>
       <h2>Questions to ask ecommerce consulting firms</h2>
       <ul class="ticks">
         <li>Which of my channels have you run yourselves, and what did you change?</li>
@@ -688,16 +735,16 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
      Leave it empty and the form only shows the thank-you dialog and stores nothing. */
   var FORM_ENDPOINT=""; // paste the Google Apps Script web app URL here (see digital-theory-leads-apps-script.gs)
 
-  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","privacy","terms","contact","book-audit"];
-  var groups={rev:["revenue-services","growth-marketing"],ind:["industries","d2c","b2b","b2c"]};
+  var ids=["home","ai-transformation","ai-crm","industries","real-estate","education","saas","hospitals-clinics","pharma","b2b","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","privacy","terms","contact","book-audit"];
+  var groups={rev:["ai-transformation","ai-crm","growth-marketing"],ind:["industries","real-estate","education","saas","hospitals-clinics","pharma","b2b"]};
   var titles={
     "privacy":"Privacy Policy | Digital Theory","terms":"Terms of Use | Digital Theory","contact":"Contact Us | Digital Theory",
     "home":"AI Agency for Mid-Market Companies | Digital Theory",
-    "revenue-services":"AI Consulting Services for Revenue Teams | Digital Theory",
-    "industries":"AI Transformation by Industry | Digital Theory",
-    "d2c":"AI Transformation Partner for D2C Brands | Digital Theory",
-    "b2b":"AI CRM & AI Agents for B2B Revenue Teams | Digital Theory",
-    "b2c":"AI CRM & AI Agents for B2C Brands and Apps | Digital Theory",
+    "ai-transformation":"AI Transformation Partner | Digital Theory",
+    "pharma":"Pharma CRM and Mobile Field Sales App | Digital Theory","b2b":"B2B CRM with AI Agents | Digital Theory",
+    "ai-crm":"AI CRM Development: Custom or Add-On | Digital Theory",
+    "industries":"AI CRM for Your Industry | Digital Theory",
+    "real-estate":"Real Estate CRM with AI Agents | Digital Theory","education":"CRM for Education and Edtech with AI | Digital Theory","saas":"SaaS CRM with AI: Churn, LTV, Pipeline | Digital Theory","hospitals-clinics":"Hospital CRM and Clinic CRM with AI | Digital Theory",
     "growth-marketing":"Growth Marketing Agency | D2C, B2B, B2C | Digital Theory",
     "blog":"Blog: AI context layer, growth marketing and AI CRM | Digital Theory",
     "blog-ai-context-layer":"What is an AI context layer? | Digital Theory",
@@ -706,7 +753,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     "strategy":"Management Consulting Services | Digital Theory",
     "blog-ecommerce-consulting-firms":"Ecommerce Consulting Firms: How to Choose | Digital Theory","blog-crm-consulting-companies":"CRM Consulting Companies for B2C | Digital Theory","blog-ai-and-finance":"AI and Finance: Where Agents Pay Off First | Digital Theory","blog-ai-chatbot-development-company":"Choosing an AI Chatbot Development Company | Digital Theory","book-audit":"Book the Audit | Digital Theory"
   };
-  var anchorMap={"home-pricing":"home","home-compare":"home","home-build":"home","home-blog":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","industries-pick":"industries","strategy-scope":"strategy"};
+  var anchorMap={"home-pricing":"home","home-build":"home","ai-transformation-ind":"ai-transformation","pharma-agents":"pharma","b2b-agents":"b2b","home-compare":"home","home-lifecycle":"home","home-industries":"home","home-blog":"home","ai-crm-ways":"ai-crm","real-estate-agents":"real-estate","education-agents":"education","saas-agents":"saas","hospitals-clinics-agents":"hospitals-clinics","gm-run":"growth-marketing","industries-pick":"industries","strategy-scope":"strategy"};
 
   function show(){if(window.DT_STATIC){return;}
     var h=(location.hash||"").replace("#","");var anchor=null;
@@ -821,13 +868,15 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     var first=document.getElementById("f-name");if(first){first.focus();}
   }
   var srcPage="direct";
-  var svcMap={"revenue-services":"AI Transformation","growth-marketing":"Growth Marketing","d2c":"D2C","b2b":"B2B","b2c":"B2C","strategy":"Strategy & Intelligence"};
+  var svcMap={"ai-transformation":"AI Transformation","pharma":"AI CRM","b2b":"AI CRM","ai-crm":"AI CRM","real-estate":"AI CRM","education":"AI CRM","saas":"AI CRM","hospitals-clinics":"AI CRM","growth-marketing":"Growth Marketing","strategy":"Strategy & Intelligence"};
+  var indMap={"pharma":"Pharma and life sciences","b2b":"B2B and sales-led companies","real-estate":"Real estate","education":"Education and edtech","saas":"SaaS and technology","hospitals-clinics":"Hospitals and clinics"};
   function prefill(from){
     if(!form){return;}
     from=(from||"").replace(/^#/,"");
     if(!from||from==="book-audit"){return;}
     srcPage=from;
     form.service.value=svcMap[from]||"Not sure";
+    if(indMap[from]&&form.industry){form.industry.value=indMap[from];}
   }
   window.addEventListener("hashchange",function(ev){
     if(location.hash==="#book-audit"){prefill((ev.oldURL||"").split("#")[1]||"");}
@@ -849,6 +898,20 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
   closeBtn.addEventListener("click",closeModal);
   modal.addEventListener("click",function(e){if(e.target===modal){closeModal();}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open")){closeModal();}});
+})();
+</script>
+<script>
+(function(){var pin=null;
+function show(g,keep){var f=g.closest('figure.vis');if(!f)return;var d=f.querySelector('.vdetail');if(!d)return;
+d.querySelector('b').textContent=g.getAttribute('data-k');d.querySelector('span').textContent=g.getAttribute('data-v');
+f.querySelectorAll('.hot.on').forEach(function(x){x.classList.remove('on')});g.classList.add('on');
+d.classList.remove('pulse');void d.offsetWidth;d.classList.add('pulse')}
+function reset(f){var d=f.querySelector('.vdetail');if(!d)return;d.querySelector('b').textContent='Explore';d.querySelector('span').textContent=d.getAttribute('data-default');f.querySelectorAll('.hot.on').forEach(function(x){x.classList.remove('on')})}
+document.addEventListener('mouseover',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(g&&!(pin&&pin.closest('figure')===g.closest('figure')))show(g)});
+document.addEventListener('mouseout',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(!g)return;var f=g.closest('figure.vis');if(pin&&pin.closest('figure')===f)return;if(!e.relatedTarget||!e.relatedTarget.closest||e.relatedTarget.closest('.vis .hot')!==g)reset(f)});
+document.addEventListener('focusin',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(g)show(g)});
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(!g)return;pin=g;show(g)});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('hot')){e.preventDefault();pin=e.target;show(e.target)}});
 })();
 </script>
 </body>

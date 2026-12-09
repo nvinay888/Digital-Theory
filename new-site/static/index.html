@@ -394,7 +394,7 @@ footer a{color:#d4d8d1}
 
 @media (max-width:1000px){.hero.home .heroGrid{grid-template-columns:1fr}.stripGrid{grid-template-columns:repeat(2,1fr)}.stripGrid div:nth-child(3){border-left:0;padding-left:0}.stripGrid div{border-top:1px solid rgba(255,255,255,.14)}.stripGrid div:nth-child(-n+2){border-top:0}}
 @media (max-width:700px){.hero{padding:44px 0 36px}.brief{box-shadow:6px 6px 0 var(--accent),var(--shadow)}.stripGrid div{padding:20px 14px}.quote{padding:22px}.close{padding:56px 0}.tablewrap{border:0;box-shadow:none;background:transparent}tbody tr{border:2px solid var(--ink)!important;border-radius:14px}.cmp td:last-child,.cmp th:last-child{border-left:0}.cmp thead th:last-child,.cmp td:last-child{width:100%}}
-@media (min-width:900px){#d2c-agents .grid,#b2c-agents .grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){#ai-crm .grid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.brief li{animation:none;opacity:1}.live{animation:none}.card,.big,.btn,.seglinks a{transition:none}}
 
 /* ===== BCG-inspired colour coding =====
@@ -591,6 +591,48 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
 .brand .logo{width:34px;height:34px;flex:none;margin-right:10px}
 .brand span{margin-left:5px!important}
 @media (max-width:700px){.brand .logo{width:30px;height:30px}}
+
+.figsec{padding:8px 0 44px}.vis{margin:0}.vis svg{width:100%;height:auto;display:block;border:2px solid #0c2b15;border-radius:18px;background:#eaf8ef}.vis svg text{font-family:Manrope,system-ui,sans-serif}.vis figcaption{font-size:.88rem;color:#4b6b55;margin-top:10px;max-width:70ch}
+
+/* mobile polish */
+html{-webkit-text-size-adjust:100%}a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (max-width:700px){
+  .top .btn.small{display:none}
+  .top .frame{flex-wrap:wrap;gap:0 12px;padding-top:8px;padding-bottom:8px}
+  .brand{min-height:44px}
+  .hero{padding:24px 0 20px}
+  .hero h1{font-size:clamp(1.85rem,8.2vw,2.3rem);line-height:1.1}
+  .hero .sub{font-size:1.02rem}
+  .crumbs{margin-bottom:10px}
+  .cta-row{flex-direction:column;align-items:stretch}.cta-row .btn{text-align:center;justify-content:center}
+  details summary{padding-top:14px;padding-bottom:14px}
+  footer{padding-bottom:92px}
+  .figsec{padding:4px 0 28px}
+  .vis{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .vis::-webkit-scrollbar{display:none}
+  .vis svg{width:620px;max-width:none}
+  .vis figcaption{position:sticky;left:0;width:calc(100vw - 32px)}
+  .stripGrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:380px){.hero h1{font-size:1.75rem}}
+
+/* premium interactive figures */
+.vis svg{width:100%;height:auto;display:block;border:1px solid #d5e0d8;border-radius:20px;background:linear-gradient(160deg,#fbf8f1,#eef5ef);box-shadow:0 18px 40px -22px rgba(11,42,26,.35)}
+.vis svg .sh{filter:drop-shadow(0 6px 10px rgba(11,42,26,.08))}
+.vis .hot{cursor:pointer;outline:none}
+.vis .hot .hit{transition:stroke .2s,stroke-width .2s,filter .2s}
+.vis .hot,.vis .hot *{transition:transform .2s}
+.vis .hot{transform-box:fill-box;transform-origin:center}
+.vis .hot:hover,.vis .hot:focus-visible,.vis .hot.on{transform:translateY(-2px)}
+.vis .hot:hover .hit,.vis .hot:focus-visible .hit,.vis .hot.on .hit{stroke:#B8975A;stroke-width:2.2;filter:drop-shadow(0 8px 12px rgba(11,42,26,.22))}
+.vis .hot:focus-visible .hit{stroke:#0F3D24;stroke-width:2.6}
+.vis .vdetail{margin-top:12px;padding:12px 16px;border:1px solid #d5e0d8;border-left:4px solid #B8975A;border-radius:14px;background:#fff;min-height:68px;display:flex;flex-direction:column;gap:2px;box-sizing:border-box}
+.vis .vdetail b{font-size:.95rem;color:#0F3D24}
+.vis .vdetail span{font-size:.88rem;color:#3d5a49;line-height:1.45}
+.vis .vdetail.pulse{animation:vpulse .35s ease}
+@keyframes vpulse{from{background:#eef5ef}to{background:#fff}}
+@media(prefers-reduced-motion:reduce){.vis .hot,.vis .hot *{transition:none}.vis .vdetail.pulse{animation:none}}
+@media(max-width:700px){.vis svg{width:620px;max-width:none}.vis .vdetail{position:sticky;left:0;width:calc(100vw - 64px)}}
 </style>
 </head>
 <body>
@@ -604,18 +646,22 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     <nav aria-label="Main" id="mainnav">
       <a href="/" data-nav="home" aria-current="page">Home</a>
       <div class="has-sub" data-group="rev">
-        <a class="parent" href="/ai-transformation/" data-nav="revenue-services" aria-haspopup="true">Services</a>
+        <a class="parent" href="/ai-transformation/" data-nav="ai-transformation" aria-haspopup="true">Services</a>
         <div class="sub">
-          <a href="/ai-transformation/" data-nav="revenue-services">AI Transformation</a>
+          <a href="/ai-transformation/" data-nav="ai-transformation">AI Transformation</a>
+          <a href="/ai-crm/" data-nav="ai-crm">AI CRM</a>
           <a href="/growth-marketing-agency/" data-nav="growth-marketing">Growth Marketing</a>
         </div>
       </div>
       <div class="has-sub" data-group="ind">
         <a class="parent" href="/industries/" data-nav="industries" aria-haspopup="true">Industries</a>
         <div class="sub">
-          <a href="/industries/d2c/" data-nav="d2c">D2C</a>
+          <a href="/industries/real-estate/" data-nav="real-estate">Real Estate</a>
+          <a href="/industries/education/" data-nav="education">Education &amp; Edtech</a>
+          <a href="/industries/saas/" data-nav="saas">SaaS</a>
+          <a href="/industries/hospitals-clinics/" data-nav="hospitals-clinics">Hospitals &amp; Clinics</a>
+          <a href="/industries/pharma/" data-nav="pharma">Pharma</a>
           <a href="/industries/b2b/" data-nav="b2b">B2B</a>
-          <a href="/industries/b2c/" data-nav="b2c">B2C</a>
         </div>
       </div>
       <a href="/management-consulting-services/" data-nav="strategy">Strategy &amp; Intelligence</a>
@@ -655,9 +701,10 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
         <li>Works with SAP Business One, Odoo, Salesforce and Salesforce Marketing Cloud</li>
         <li>Priced on outcomes, with a floor, a cap and a clawback</li>
         <li>Powered by Meerkats AI, so there is no build-from-scratch month</li>
-      </ul>
+      <li>We own the outcome: more qualified leads and more revenue, not only fewer hours</li></ul>
     </div>
   </section>
+<section class="figsec"><div class="frame"><figure class="vis"><svg viewBox="0 0 760 464" role="group" aria-labelledby="fig-home-t fig-home-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-home-t">AI agency for mid-market companies: AI agents on one context layer</title><desc id="fig-home-d">AI transformation partner connecting ERP, CRM, warehouse, ads, support and finance data to AI agents on a shared context layer.</desc><line x1="380" y1="190" x2="380.0" y2="55.0" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><line x1="380" y1="190" x2="609.4967320028762" y2="122.5" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><line x1="380" y1="190" x2="609.4967320028762" y2="257.5" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><line x1="380" y1="190" x2="380.0" y2="325.0" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><line x1="380" y1="190" x2="150.5032679971238" y2="257.50000000000006" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><line x1="380" y1="190" x2="150.50326799712377" y2="122.49999999999999" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="AI agents: Every agent reads and writes through one shared context layer, so they agree with each other." data-k="AI agents" data-v="Every agent reads and writes through one shared context layer, so they agree with each other."><rect class="hit" x="295" y="152" width="170" height="76" rx="20" fill="#1B7F4F" stroke="#1B7F4F" stroke-width="1"/><text x="380" y="188" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">AI agents</text><text x="380" y="208" font-size="11" font-weight="600" fill="#DCEBE1" text-anchor="middle">on one context layer</text></g><g class="hot" tabindex="0" role="button" aria-label="ERP: ERP connects to the context layer, so agents can read it and act on it." data-k="ERP" data-v="ERP connects to the context layer, so agents can read it and act on it."><rect class="hit" x="353.0" y="37.0" width="54" height="36" rx="18" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380.0" y="60.0" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">ERP</text></g><g class="hot" tabindex="0" role="button" aria-label="CRM: CRM connects to the context layer, so agents can read it and act on it." data-k="CRM" data-v="CRM connects to the context layer, so agents can read it and act on it."><rect class="hit" x="582.4967320028762" y="104.5" width="54" height="36" rx="18" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="609.4967320028762" y="127.5" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">CRM</text></g><g class="hot" tabindex="0" role="button" aria-label="Warehouse: Warehouse connects to the context layer, so agents can read it and act on it." data-k="Warehouse" data-v="Warehouse connects to the context layer, so agents can read it and act on it."><rect class="hit" x="558.4967320028762" y="239.5" width="102" height="36" rx="18" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="609.4967320028762" y="262.5" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">Warehouse</text></g><g class="hot" tabindex="0" role="button" aria-label="Ads: Ads connects to the context layer, so agents can read it and act on it." data-k="Ads" data-v="Ads connects to the context layer, so agents can read it and act on it."><rect class="hit" x="353.0" y="307.0" width="54" height="36" rx="18" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380.0" y="330.0" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">Ads</text></g><g class="hot" tabindex="0" role="button" aria-label="Support: Support connects to the context layer, so agents can read it and act on it." data-k="Support" data-v="Support connects to the context layer, so agents can read it and act on it."><rect class="hit" x="107.5032679971238" y="239.50000000000006" width="86" height="36" rx="18" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="150.5032679971238" y="262.50000000000006" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">Support</text></g><g class="hot" tabindex="0" role="button" aria-label="Finance: Finance connects to the context layer, so agents can read it and act on it." data-k="Finance" data-v="Finance connects to the context layer, so agents can read it and act on it."><rect class="hit" x="107.50326799712377" y="104.49999999999999" width="86" height="36" rx="18" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="150.50326799712377" y="127.49999999999999" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">Finance</text></g><text x="30" y="400" font-size="12" font-weight="800" fill="#587061" text-anchor="start">Connects to your tools</text><rect x="600" y="378" width="130" height="26" rx="13" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="665.0" y="396" font-size="12" font-weight="700" fill="#0C3320" text-anchor="middle">or custom built</text><g class="hot" tabindex="0" role="button" aria-label="Integration: CRM: HubSpot, Zoho, Salesforce, Odoo and other CRMs. Agents read and write to the CRM you already use." data-k="Integration: CRM" data-v="HubSpot, Zoho, Salesforce, Odoo and other CRMs. Agents read and write to the CRM you already use."><rect class="hit" x="30" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="96" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">CRM</text><text x="96" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">HubSpot, Zoho, Odoo</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Email and chat: Gmail, Outlook, Slack, Teams and WhatsApp. Agents work where your team already talks." data-k="Integration: Email and chat" data-v="Gmail, Outlook, Slack, Teams and WhatsApp. Agents work where your team already talks."><rect class="hit" x="172" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="238" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Email and chat</text><text x="238" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Gmail, Slack, Teams</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Outreach and ads: Apollo.io, Instantly, HeyReach, Google Ads and Meta Ads, so qualified leads reach the right channel and results flow back." data-k="Integration: Outreach and ads" data-v="Apollo.io, Instantly, HeyReach, Google Ads and Meta Ads, so qualified leads reach the right channel and results flow back."><rect class="hit" x="314" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Outreach and ads</text><text x="380" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Apollo, Instantly, Meta</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Finance and ERP: Tally for finance, SAP and Oracle for ERP, so billing, invoices and payments sit on the customer record." data-k="Integration: Finance and ERP" data-v="Tally for finance, SAP and Oracle for ERP, so billing, invoices and payments sit on the customer record."><rect class="hit" x="456" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="522" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Finance and ERP</text><text x="522" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Tally, SAP, Oracle</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Custom built: If your tool is not here, we build the connection in the Blueprint. Your data stays where it is." data-k="Integration: Custom built" data-v="If your tool is not here, we build the connection in the Blueprint. Your data stays where it is."><rect class="hit" x="598" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="664" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Custom built</text><text x="664" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">We build the connector</text></g></svg><div class="vdetail" aria-live="polite" data-default="Hover or tap any element to see what it does."><b>Explore</b><span>Hover or tap any element to see what it does.</span></div><figcaption>AI agency for mid-market companies: one context layer, AI agents across ERP, CRM, warehouse, ads and finance.</figcaption></figure></div></section>
 
   <section class="strip">
     <div class="frame stripGrid">
@@ -801,6 +848,31 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     </div>
   </section>
 
+  <section class="alt" id="home-context">
+    <div class="frame">
+      <div class="sec-head">
+        <p class="eyebrow">Pre-built context layer</p>
+        <h2>Built on a pre-built context layer, not on infrastructure you have to create.</h2>
+        <p>We do not build your data infrastructure from scratch. Our context layer is already built, so it fits into the systems you run today and your first agents start with context instead of waiting for a data project.</p>
+      </div>
+      <div class="figsec" style="padding:0 0 28px"><div class="frame"><figure class="vis"><svg viewBox="0 0 760 464" role="group" aria-labelledby="fig-ctx-home-t fig-ctx-home-d" xmlns="http://www.w3.org/2000/svg"><title id="fig-ctx-home-t">Pre-built context layer for AI agency for mid-market companies</title><desc id="fig-ctx-home-d">Diagram: your systems feed a pre-built context layer, and every AI agent reads that same layer, for AI agency for mid-market companies.</desc><text x="130" y="34" font-size="13" font-weight="800" fill="#587061" text-anchor="middle">Your systems</text><text x="380" y="34" font-size="13" font-weight="800" fill="#587061" text-anchor="middle">Pre-built context layer</text><text x="630" y="34" font-size="13" font-weight="800" fill="#587061" text-anchor="middle">AI agents</text><line x1="230" y1="82" x2="290" y2="190" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="ERP: We connect to ERP in the Blueprint. Your data stays where it is." data-k="ERP" data-v="We connect to ERP in the Blueprint. Your data stays where it is."><rect class="hit" x="30" y="52" width="200" height="60" rx="14" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="130" y="88" font-size="14" font-weight="700" fill="#0C3320" text-anchor="middle">ERP</text></g><line x1="230" y1="158" x2="290" y2="190" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="CRM: We connect to CRM in the Blueprint. Your data stays where it is." data-k="CRM" data-v="We connect to CRM in the Blueprint. Your data stays where it is."><rect class="hit" x="30" y="128" width="200" height="60" rx="14" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="130" y="164" font-size="14" font-weight="700" fill="#0C3320" text-anchor="middle">CRM</text></g><line x1="230" y1="234" x2="290" y2="190" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="Warehouse: We connect to Warehouse in the Blueprint. Your data stays where it is." data-k="Warehouse" data-v="We connect to Warehouse in the Blueprint. Your data stays where it is."><rect class="hit" x="30" y="204" width="200" height="60" rx="14" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="130" y="240" font-size="14" font-weight="700" fill="#0C3320" text-anchor="middle">Warehouse</text></g><rect class="sh" x="290" y="52" width="180" height="276" rx="20" fill="#1B7F4F" stroke="#1B7F4F" stroke-width="1"/><g class="hot" tabindex="0" role="button" aria-label="Context: customers: Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project." data-k="Context: customers" data-v="Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project."><rect class="hit" x="306" y="72" width="148" height="36" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="95" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">customers</text></g><g class="hot" tabindex="0" role="button" aria-label="Context: products: Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project." data-k="Context: products" data-v="Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project."><rect class="hit" x="306" y="120" width="148" height="36" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="143" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">products</text></g><g class="hot" tabindex="0" role="button" aria-label="Context: rules: Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project." data-k="Context: rules" data-v="Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project."><rect class="hit" x="306" y="168" width="148" height="36" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="191" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">rules</text></g><g class="hot" tabindex="0" role="button" aria-label="Context: history: Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project." data-k="Context: history" data-v="Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project."><rect class="hit" x="306" y="216" width="148" height="36" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="239" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">history</text></g><g class="hot" tabindex="0" role="button" aria-label="Context: live numbers: Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project." data-k="Context: live numbers" data-v="Part of the pre-built context layer, so every agent starts with it instead of waiting for a data project."><rect class="hit" x="306" y="264" width="148" height="36" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="287" font-size="13" font-weight="700" fill="#0C3320" text-anchor="middle">live numbers</text></g><line x1="470" y1="190" x2="530" y2="82" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="Pricing agent agent: Reads the same context as every other agent, works inside your rules, and keeps an audit trail." data-k="Pricing agent agent" data-v="Reads the same context as every other agent, works inside your rules, and keeps an audit trail."><rect class="hit" x="530" y="52" width="200" height="60" rx="14" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="630" y="88" font-size="14" font-weight="800" fill="#0C3320" text-anchor="middle">Pricing agent</text></g><line x1="470" y1="190" x2="530" y2="158" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="Sales agent agent: Reads the same context as every other agent, works inside your rules, and keeps an audit trail." data-k="Sales agent agent" data-v="Reads the same context as every other agent, works inside your rules, and keeps an audit trail."><rect class="hit" x="530" y="128" width="200" height="60" rx="14" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="630" y="164" font-size="14" font-weight="800" fill="#0C3320" text-anchor="middle">Sales agent</text></g><line x1="470" y1="190" x2="530" y2="234" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="Finance agent agent: Reads the same context as every other agent, works inside your rules, and keeps an audit trail." data-k="Finance agent agent" data-v="Reads the same context as every other agent, works inside your rules, and keeps an audit trail."><rect class="hit" x="530" y="204" width="200" height="60" rx="14" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="630" y="240" font-size="14" font-weight="800" fill="#0C3320" text-anchor="middle">Finance agent</text></g><line x1="470" y1="190" x2="530" y2="310" stroke="#9DB5A3" stroke-width="1.4" stroke-dasharray="5 5"/><g class="hot" tabindex="0" role="button" aria-label="Support agent agent: Reads the same context as every other agent, works inside your rules, and keeps an audit trail." data-k="Support agent agent" data-v="Reads the same context as every other agent, works inside your rules, and keeps an audit trail."><rect class="hit" x="530" y="280" width="200" height="60" rx="14" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="630" y="316" font-size="14" font-weight="800" fill="#0C3320" text-anchor="middle">Support agent</text></g><rect x="255" y="342" width="250" height="26" rx="13" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="380.0" y="360" font-size="12" font-weight="700" fill="#0C3320" text-anchor="middle">Nothing to build from scratch</text><text x="30" y="400" font-size="12" font-weight="800" fill="#587061" text-anchor="start">Connects to your tools</text><rect x="600" y="378" width="130" height="26" rx="13" fill="#DCEBE1" stroke="#CBD9CF" stroke-width="1"/><text x="665.0" y="396" font-size="12" font-weight="700" fill="#0C3320" text-anchor="middle">or custom built</text><g class="hot" tabindex="0" role="button" aria-label="Integration: CRM: HubSpot, Zoho, Salesforce, Odoo and other CRMs. Agents read and write to the CRM you already use." data-k="Integration: CRM" data-v="HubSpot, Zoho, Salesforce, Odoo and other CRMs. Agents read and write to the CRM you already use."><rect class="hit" x="30" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="96" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">CRM</text><text x="96" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">HubSpot, Zoho, Odoo</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Email and chat: Gmail, Outlook, Slack, Teams and WhatsApp. Agents work where your team already talks." data-k="Integration: Email and chat" data-v="Gmail, Outlook, Slack, Teams and WhatsApp. Agents work where your team already talks."><rect class="hit" x="172" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="238" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Email and chat</text><text x="238" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Gmail, Slack, Teams</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Outreach and ads: Apollo.io, Instantly, HeyReach, Google Ads and Meta Ads, so qualified leads reach the right channel and results flow back." data-k="Integration: Outreach and ads" data-v="Apollo.io, Instantly, HeyReach, Google Ads and Meta Ads, so qualified leads reach the right channel and results flow back."><rect class="hit" x="314" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="380" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Outreach and ads</text><text x="380" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Apollo, Instantly, Meta</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Finance and ERP: Tally for finance, SAP and Oracle for ERP, so billing, invoices and payments sit on the customer record." data-k="Integration: Finance and ERP" data-v="Tally for finance, SAP and Oracle for ERP, so billing, invoices and payments sit on the customer record."><rect class="hit" x="456" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="522" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Finance and ERP</text><text x="522" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">Tally, SAP, Oracle</text></g><g class="hot" tabindex="0" role="button" aria-label="Integration: Custom built: If your tool is not here, we build the connection in the Blueprint. Your data stays where it is." data-k="Integration: Custom built" data-v="If your tool is not here, we build the connection in the Blueprint. Your data stays where it is."><rect class="hit" x="598" y="410" width="132" height="46" rx="12" fill="#fff" stroke="#CBD9CF" stroke-width="1"/><text x="664" y="429" font-size="12" font-weight="800" fill="#0C3320" text-anchor="middle">Custom built</text><text x="664" y="446" font-size="10" font-weight="600" fill="#587061" text-anchor="middle">We build the connector</text></g></svg><div class="vdetail" aria-live="polite" data-default="Hover or tap any element to see what it does."><b>Explore</b><span>Hover or tap any element to see what it does.</span></div><figcaption>AI agency for mid-market companies: your systems feed one pre-built context layer, and every agent reads it.</figcaption></figure></div></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <div class="card"><h3>It fits your stack easily.</h3><p>Connectors, data model and definitions exist before we meet you. We map your systems onto them in the Blueprint.</p></div>
+        <div class="card"><h3>Every agent knows the same context.</h3><p>One set of customers, rules and numbers, so agents agree with each other and with your team.</p></div>
+        <div class="card"><h3>Every agent is reliable.</h3><p>Agents work from checked context, act inside rules you set, and keep an audit trail. A person approves what matters.</p></div>
+        <div class="card"><h3>Only qualified leads reach your reps.</h3><p>Enrichment and qualification run on the same record, so your team spends its time on buyers worth a call.</p></div>
+      </div>
+      <h3 style="margin-top:36px">We own the outcome, not just the hours saved.</h3>
+      <div class="stripGrid" style="margin-top:14px">
+        <div><b>Qualified leads</b><span>We own it: more sales-qualified leads than your baseline, with the target agreed up front</span></div>
+        <div><b>Revenue</b><span>We own it: more closed revenue from the same lead flow, tracked against your baseline</span></div>
+        <div><b>Pipeline quality</b><span>sales-qualified leads, tracked at every stage so the gain is visible</span></div>
+        <div><b>Up to 57%</b><span>fewer manual hours, a by-product of the above and not the goal</span></div>
+      </div>
+      <p class="note">Our fees follow these outcomes through a floor, a cap and a clawback. Targets are agreed in the Blueprint against your locked baseline. They are not guarantees, and results depend on your starting baseline and data.</p>
+    </div>
+  </section>
+
   <section class="alt">
     <div class="frame">
       <div class="sec-head">
@@ -843,7 +915,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
   </section>
 </div>
 
-<!-- ============ REVENUE SERVICES HUB ============ -->
+<!-- =<!-- ============ AI TRANSFORMATION ============ -->
 
 </main>
 
@@ -870,16 +942,16 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
      Leave it empty and the form only shows the thank-you dialog and stores nothing. */
   var FORM_ENDPOINT=""; // paste the Google Apps Script web app URL here (see digital-theory-leads-apps-script.gs)
 
-  var ids=["home","revenue-services","industries","d2c","b2b","b2c","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","privacy","terms","contact","book-audit"];
-  var groups={rev:["revenue-services","growth-marketing"],ind:["industries","d2c","b2b","b2c"]};
+  var ids=["home","ai-transformation","ai-crm","industries","real-estate","education","saas","hospitals-clinics","pharma","b2b","growth-marketing","strategy","blog","blog-ai-context-layer","blog-ai-growth-marketing","blog-ai-crm","blog-ecommerce-consulting-firms","blog-crm-consulting-companies","blog-ai-and-finance","blog-ai-chatbot-development-company","privacy","terms","contact","book-audit"];
+  var groups={rev:["ai-transformation","ai-crm","growth-marketing"],ind:["industries","real-estate","education","saas","hospitals-clinics","pharma","b2b"]};
   var titles={
     "privacy":"Privacy Policy | Digital Theory","terms":"Terms of Use | Digital Theory","contact":"Contact Us | Digital Theory",
     "home":"AI Agency for Mid-Market Companies | Digital Theory",
-    "revenue-services":"AI Consulting Services for Revenue Teams | Digital Theory",
-    "industries":"AI Transformation by Industry | Digital Theory",
-    "d2c":"AI Transformation Partner for D2C Brands | Digital Theory",
-    "b2b":"AI CRM & AI Agents for B2B Revenue Teams | Digital Theory",
-    "b2c":"AI CRM & AI Agents for B2C Brands and Apps | Digital Theory",
+    "ai-transformation":"AI Transformation Partner | Digital Theory",
+    "pharma":"Pharma CRM and Mobile Field Sales App | Digital Theory","b2b":"B2B CRM with AI Agents | Digital Theory",
+    "ai-crm":"AI CRM Development: Custom or Add-On | Digital Theory",
+    "industries":"AI CRM for Your Industry | Digital Theory",
+    "real-estate":"Real Estate CRM with AI Agents | Digital Theory","education":"CRM for Education and Edtech with AI | Digital Theory","saas":"SaaS CRM with AI: Churn, LTV, Pipeline | Digital Theory","hospitals-clinics":"Hospital CRM and Clinic CRM with AI | Digital Theory",
     "growth-marketing":"Growth Marketing Agency | D2C, B2B, B2C | Digital Theory",
     "blog":"Blog: AI context layer, growth marketing and AI CRM | Digital Theory",
     "blog-ai-context-layer":"What is an AI context layer? | Digital Theory",
@@ -888,7 +960,7 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     "strategy":"Management Consulting Services | Digital Theory",
     "blog-ecommerce-consulting-firms":"Ecommerce Consulting Firms: How to Choose | Digital Theory","blog-crm-consulting-companies":"CRM Consulting Companies for B2C | Digital Theory","blog-ai-and-finance":"AI and Finance: Where Agents Pay Off First | Digital Theory","blog-ai-chatbot-development-company":"Choosing an AI Chatbot Development Company | Digital Theory","book-audit":"Book the Audit | Digital Theory"
   };
-  var anchorMap={"home-pricing":"home","home-compare":"home","home-build":"home","home-blog":"home","hub-choose":"revenue-services","d2c-agents":"d2c","b2b-agents":"b2b","b2c-agents":"b2c","gm-run":"growth-marketing","industries-pick":"industries","strategy-scope":"strategy"};
+  var anchorMap={"home-pricing":"home","home-build":"home","ai-transformation-ind":"ai-transformation","pharma-agents":"pharma","b2b-agents":"b2b","home-compare":"home","home-lifecycle":"home","home-industries":"home","home-blog":"home","ai-crm-ways":"ai-crm","real-estate-agents":"real-estate","education-agents":"education","saas-agents":"saas","hospitals-clinics-agents":"hospitals-clinics","gm-run":"growth-marketing","industries-pick":"industries","strategy-scope":"strategy"};
 
   function show(){if(window.DT_STATIC){return;}
     var h=(location.hash||"").replace("#","");var anchor=null;
@@ -1003,13 +1075,15 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
     var first=document.getElementById("f-name");if(first){first.focus();}
   }
   var srcPage="direct";
-  var svcMap={"revenue-services":"AI Transformation","growth-marketing":"Growth Marketing","d2c":"D2C","b2b":"B2B","b2c":"B2C","strategy":"Strategy & Intelligence"};
+  var svcMap={"ai-transformation":"AI Transformation","pharma":"AI CRM","b2b":"AI CRM","ai-crm":"AI CRM","real-estate":"AI CRM","education":"AI CRM","saas":"AI CRM","hospitals-clinics":"AI CRM","growth-marketing":"Growth Marketing","strategy":"Strategy & Intelligence"};
+  var indMap={"pharma":"Pharma and life sciences","b2b":"B2B and sales-led companies","real-estate":"Real estate","education":"Education and edtech","saas":"SaaS and technology","hospitals-clinics":"Hospitals and clinics"};
   function prefill(from){
     if(!form){return;}
     from=(from||"").replace(/^#/,"");
     if(!from||from==="book-audit"){return;}
     srcPage=from;
     form.service.value=svcMap[from]||"Not sure";
+    if(indMap[from]&&form.industry){form.industry.value=indMap[from];}
   }
   window.addEventListener("hashchange",function(ev){
     if(location.hash==="#book-audit"){prefill((ev.oldURL||"").split("#")[1]||"");}
@@ -1031,6 +1105,20 @@ tbody tr:hover td,tbody tr:hover th{background:#fff}
   closeBtn.addEventListener("click",closeModal);
   modal.addEventListener("click",function(e){if(e.target===modal){closeModal();}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open")){closeModal();}});
+})();
+</script>
+<script>
+(function(){var pin=null;
+function show(g,keep){var f=g.closest('figure.vis');if(!f)return;var d=f.querySelector('.vdetail');if(!d)return;
+d.querySelector('b').textContent=g.getAttribute('data-k');d.querySelector('span').textContent=g.getAttribute('data-v');
+f.querySelectorAll('.hot.on').forEach(function(x){x.classList.remove('on')});g.classList.add('on');
+d.classList.remove('pulse');void d.offsetWidth;d.classList.add('pulse')}
+function reset(f){var d=f.querySelector('.vdetail');if(!d)return;d.querySelector('b').textContent='Explore';d.querySelector('span').textContent=d.getAttribute('data-default');f.querySelectorAll('.hot.on').forEach(function(x){x.classList.remove('on')})}
+document.addEventListener('mouseover',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(g&&!(pin&&pin.closest('figure')===g.closest('figure')))show(g)});
+document.addEventListener('mouseout',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(!g)return;var f=g.closest('figure.vis');if(pin&&pin.closest('figure')===f)return;if(!e.relatedTarget||!e.relatedTarget.closest||e.relatedTarget.closest('.vis .hot')!==g)reset(f)});
+document.addEventListener('focusin',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(g)show(g)});
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.vis .hot');if(!g)return;pin=g;show(g)});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('hot')){e.preventDefault();pin=e.target;show(e.target)}});
 })();
 </script>
 </body>

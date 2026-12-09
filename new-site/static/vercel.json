@@ -93,6 +93,26 @@
    "permanent": true
   },
   {
+   "source": "/industries/d2c",
+   "destination": "/industries/",
+   "permanent": true
+  },
+  {
+   "source": "/industries/d2c/",
+   "destination": "/industries/",
+   "permanent": true
+  },
+  {
+   "source": "/industries/b2c",
+   "destination": "/industries/",
+   "permanent": true
+  },
+  {
+   "source": "/industries/b2c/",
+   "destination": "/industries/",
+   "permanent": true
+  },
+  {
    "source": "/strategy",
    "destination": "/management-consulting-services/",
    "permanent": true

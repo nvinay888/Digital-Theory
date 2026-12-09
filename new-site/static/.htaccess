@@ -1,0 +1,58 @@
+# Digital Theory: 301 redirects for Apache / cPanel
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+RedirectMatch 301 ^/revenue-services/?$ /ai-transformation/
+RedirectMatch 301 ^/implementation/?$ /ai-transformation/
+RedirectMatch 301 ^/engineering/?$ /ai-transformation/
+RedirectMatch 301 ^/services/ai-automations/?$ /ai-transformation/
+RedirectMatch 301 ^/services/app-development/?$ /ai-transformation/
+RedirectMatch 301 ^/services/web-development/?$ /ai-transformation/
+RedirectMatch 301 ^/services/odoo-implementation/?$ /ai-transformation/
+RedirectMatch 301 ^/services/sap-b1-implementation/?$ /ai-transformation/
+RedirectMatch 301 ^/services/sfmc-implementation/?$ /ai-transformation/
+RedirectMatch 301 ^/industries/d2c/?$ /industries/
+RedirectMatch 301 ^/industries/b2c/?$ /industries/
+RedirectMatch 301 ^/strategy/?$ /management-consulting-services/
+RedirectMatch 301 ^/services/business-consulting/?$ /management-consulting-services/
+RedirectMatch 301 ^/services/performance-marketing/?$ /growth-marketing-agency/
+RedirectMatch 301 ^/services/seo/?$ /growth-marketing-agency/
+RedirectMatch 301 ^/services/social-media-marketing/?$ /growth-marketing-agency/
+RedirectMatch 301 ^/services/crm-retention/?$ /blog/ai-crm/
+RedirectMatch 301 ^/audit/?$ /book-the-audit/
+RedirectMatch 301 ^/pricing/?$ /#home-pricing
+RedirectMatch 301 ^/labs/?$ /blog/
+RedirectMatch 301 ^/blog/60-40-marketplace-d2c-budget/?$ /blog/
+RedirectMatch 301 ^/blog/abm-without-noise/?$ /blog/
+RedirectMatch 301 ^/blog/brand-measurement-performance-cadence/?$ /blog/
+RedirectMatch 301 ^/blog/channel-scoring-consumer-apps/?$ /blog/
+RedirectMatch 301 ^/blog/edtech-international-expansion/?$ /blog/
+RedirectMatch 301 ^/blog/geo-b2b-llm-discovery/?$ /blog/
+RedirectMatch 301 ^/blog/march-2026-core-update-d2c/?$ /blog/
+RedirectMatch 301 ^/blog/martech-stack-triage/?$ /blog/
+RedirectMatch 301 ^/blog/multi-branch-retail-margin/?$ /blog/
+RedirectMatch 301 ^/blog/quadcore-campaign-framework/?$ /blog/
+RedirectMatch 301 ^/blog/agentic-ai-growth-team-workflow/?$ /blog/ai-growth-marketing/
+RedirectMatch 301 ^/blog/rfm-cohort-retention-guide/?$ /blog/crm-consulting-companies/
+RedirectMatch 301 ^/brand/?$ /
+RedirectMatch 301 ^/company/?$ /
+RedirectMatch 301 ^/our-work/?$ /
+RedirectMatch 301 ^/careers/?$ /
+RedirectMatch 301 ^/case-studies/?$ /
+RedirectMatch 301 ^/case-studies/celio/?$ /
+RedirectMatch 301 ^/case-studies/codingal/?$ /
+RedirectMatch 301 ^/case-studies/laundrokart/?$ /
+RedirectMatch 301 ^/case-studies/nutriglow/?$ /
+RedirectMatch 301 ^/case-studies/pocket52/?$ /
+RedirectMatch 301 ^/case-studies/thulasi/?$ /
+RedirectMatch 301 ^/services/branding/?$ /
+RedirectMatch 301 ^/services/personal-branding/?$ /
+
+DirectoryIndex index.html
+Options -Indexes
+
+# add trailing slash to real folders
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
